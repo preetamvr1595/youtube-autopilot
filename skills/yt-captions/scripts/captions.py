@@ -8,7 +8,16 @@ Usage:
 import argparse, json, sys
 from pathlib import Path
 
-STYLES = ("pop", "karaoke", "classic")
+STYLES = ("pop", "karaoke", "classic", "pill")
+
+# Starter keyword -> emoji map for the pill style's optional emoji pops.
+# Shown after the active word when it matches (whole word, case-insensitive).
+# Needs an emoji-capable font at burn time; otherwise the glyph may not render.
+PILL_EMOJI = {
+    "fire": "🔥", "hot": "🔥", "lit": "🔥", "love": "❤️", "money": "💰",
+    "win": "🏆", "won": "🏆", "new": "✨", "free": "🎁", "wow": "😮",
+    "yes": "✅", "sale": "🛍️", "deal": "🛍️", "secret": "🤫", "stop": "✋",
+}
 
 
 def _run_transcribe(path, model_size, lang, device):
@@ -96,12 +105,40 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,{font},{size},{bgr(highlight if style=='karaoke' else primary)},{bgr(primary)},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,{8 if fmt=='shorts' else 4},{3 if fmt=='shorts' else 2},2,60,60,{margin_v},{enc}
+{"Style: Pill," + font + "," + str(size) + "," + bgr(primary) + "," + bgr(primary) + ",&H00000000,&H80000000,-1,0,0,0,100,100,0,0,3," + str(8 if fmt == 'shorts' else 4) + "," + str(3 if fmt == 'shorts' else 2) + ",2,60,60," + str(margin_v) + "," + str(enc) if style == "pill" else ""}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    if style == "pop":  # one word at a time, overshoot bounce + accent punch on key words
+    if style == "pill":  # 2-4 words per line inside a dark pill box; the word
+        # being spoken pops in the highlight colour, with an optional emoji
+        # pop for matched keywords. One event per word, like karaoke timing.
+        hi_bgr = bgr(highlight)
+        n = per_line or (3 if fmt == "shorts" else 4)
+        lines = group_words(words, per_line=n)
+        # Keep every line inside the 2-4 word promise: fold a trailing
+        # 1-word line into the previous one when it still fits.
+        if len(lines) > 1 and len(lines[-1]) == 1 and len(lines[-2]) < 4:
+            lines[-2].append(lines[-1][0])
+            lines.pop()
+        for line in lines:
+            for i, w in enumerate(line):
+                nxt = line[i + 1]["start"] if i + 1 < len(line) else None
+                end = nxt if (nxt is not None and nxt - w["end"] < 0.3) else max(w["end"], w["start"] + 0.15)
+                if nxt is not None:
+                    end = min(max(end, w["start"] + 0.08), nxt)
+                parts = []
+                for j, ow in enumerate(line):
+                    if j == i:
+                        clean = ow["word"].strip(".,?!:;।").lower()
+                        emoji = PILL_EMOJI.get(clean, "")
+                        parts.append(f"{{\\1c{hi_bgr}&\\b1}}{ow['word']}{{\\r}}{' ' + emoji if emoji else ''}")
+                    else:
+                        parts.append(ow["word"])
+                ev.append(f"Dialogue: 0,{_ass_time(w['start'])},{_ass_time(end)},Pill,,0,0,0,,"
+                          f"{' '.join(parts)}")
+    elif style == "pop":  # one word at a time, overshoot bounce + accent punch on key words
         hi_bgr = bgr(highlight)
         for i, w in enumerate(words):
             nxt = words[i + 1]["start"] if i + 1 < len(words) else None
