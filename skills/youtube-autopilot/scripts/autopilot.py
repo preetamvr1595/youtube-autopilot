@@ -56,7 +56,7 @@ def new(a):
     (p / "assets").mkdir(parents=True, exist_ok=True)
     (p / "script.txt").write_text("Paste your narration here. Plain text only, no stage directions.\n", encoding="utf-8")
     cfg = {"title": p.name.replace("-", " ").replace("_", " ").upper(), "format": a.format,
-           "lang": a.lang, "caption_style": "pop" if a.format == "shorts" else "classic", "voice_engine": "auto",
+           "lang": a.lang, "caption_style": a.style or ("pop" if a.format == "shorts" else "classic"), "voice_engine": "auto",
            "voice": None, "accent": "FFE600", "ambient": True, "stages_done": []}
     bfile = next((b for b in (p / "brand.json", p.parent / "brand.json") if b.exists()), None)
     if bfile:
@@ -153,7 +153,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor").set_defaults(fn=doctor)
     n = sub.add_parser("new"); n.add_argument("name"); n.add_argument("--format", choices=["shorts", "long"], default="shorts")
-    n.add_argument("--lang", default="en"); n.set_defaults(fn=new)
+    n.add_argument("--lang", default="en"); n.add_argument("--style", choices=["pop", "pill", "karaoke", "classic"]); n.set_defaults(fn=new)
     b = sub.add_parser("build"); b.add_argument("project"); b.add_argument("--from", dest="from_stage", choices=STAGES); b.set_defaults(fn=build)
     s = sub.add_parser("polish"); s.add_argument("video"); s.add_argument("--out-dir", default="polished")
     s.add_argument("--format", choices=["shorts", "long"], default="shorts"); s.add_argument("--style", default="pop")

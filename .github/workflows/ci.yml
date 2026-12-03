@@ -11,3 +11,4 @@ jobs:
       - run: pip install pillow
       - run: bash tests/smoke_test.sh
       - run: python tests/smoke_test.py
+      - run: python tests/test_captions_pill.py

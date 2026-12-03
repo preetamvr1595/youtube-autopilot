@@ -7,11 +7,11 @@
 Free by default · Runs on your computer · Shorts + long videos · Hindi, English & 90+ languages
 
 [![CI](https://github.com/preetamvr1595/youtube-autopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/preetamvr1595/youtube-autopilot/actions)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/preetamvr1595/youtube-autopilot/blob/main/notebooks/youtube_autopilot_colab.ipynb)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
-[🌐 हिंदी में पढ़ें (Hindi README)](README.hi.md)
-[🌐 मराठीत वाचा (Marathi README)](README.mr.md)
+[🌐 हिंदी में पढ़ें (Hindi README)](README.hi.md) · [🌐 मराठीत वाचा (Marathi README)](README.mr.md)
 
 ![demo](docs/demo.gif)
 
@@ -26,7 +26,7 @@ Tell Claude *"make a 40-second Short about X"* or hand it a raw recording. It ru
 | 📝 **Script** | Hook options, retention-tuned script, shot list |
 | 🎙️ **Voiceover** | Free AI voice (`edge-tts`), offline neural (`kokoro`), OS fallback, `piper`, or ElevenLabs. Hindi, Kannada, Marathi, Tamil, Telugu, Bengali, Spanish, 70+ languages |
 | 🎞️ **Stock Media** | Royalty-free B-roll from Pexels, Pixabay, or Wikimedia Commons (no key needed) + `licences.json` |
-| 💬 **Captions** | Whisper word-level timing → bounce *pop* (with key-word highlight), *karaoke*, or *classic* + `.srt` |
+| 💬 **Captions** | Whisper word-level timing → *pill* (2–4 word active box + emoji pops), bounce *pop*, *karaoke*, or *classic* + `.srt` |
 | ✂️ **Editing** | Silence + filler cut, 16:9→9:16, auto-ducked music/ambient pad, `-16 LUFS` loudness, Ken Burns motion + `xfade` transitions, studio beat slides when `assets/` is empty |
 | 🎨 **Brand & QA** | Reusable `brand.json` channel kit + pre-upload `yt-qa` checks (LUFS, black frames, resolution, safe thumbnails) |
 | 🖼️ **Thumbnails** | 4 A/B variants, 1280×720, under 2 MB, bundled `Anton` bold font, optional subject cutout |

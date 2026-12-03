@@ -1,6 +1,6 @@
 {
   "name": "youtube-autopilot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Idea to upload-ready YouTube video in one command: scripts, voiceover, word-synced captions, FFmpeg editing, thumbnails, SEO, Shorts clipping, and upload.",
   "author": { "name": "Preetham V R" },
   "homepage": "https://github.com/preetamvr1595/youtube-autopilot",
