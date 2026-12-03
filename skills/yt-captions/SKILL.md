@@ -11,7 +11,7 @@ python skills/yt-captions/scripts/captions.py voice_or_video.mp4 --out-dir capti
 ```
 Produces `words.json` (word-level timestamps, reused by other skills), `captions.srt` (upload to YouTube as real captions), and `captions.ass` (animated burn-in).
 
-Styles: `pop` (one big word at a time - Shorts), `karaoke` (line with moving highlight), `classic` (clean lower-third lines - long videos).
+Styles: `pop` (one big word at a time - Shorts), `karaoke` (line with moving highlight), `classic` (clean lower-third lines - long videos), `pill` (2-4 words per line in a dark pill box, active word in the highlight colour, optional keyword emoji pops).
 Options: `--model small|medium|large-v3` (bigger = more accurate and slower), `--lang hi` (force language), `--font "Noto Sans Devanagari"` for Hindi (put the .ttf in `assets/fonts/`).
 
 ## 2. Burn into video
