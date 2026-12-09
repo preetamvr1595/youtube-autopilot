@@ -15,6 +15,8 @@ Free by default · Runs locally on Windows, macOS & Linux · Shorts + long video
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
+🌐 **[Project Website](https://preetamvr1595.github.io/youtube-autopilot/)** • 📖 **[21-Skill CLI Reference](docs/SKILLS_REFERENCE.md)** • 📈 **[Launch & Growth Playbook](docs/GROWTH.md)**
+
 [🌐 हिंदी में पढ़ें (Hindi README)](README.hi.md) · [🌐 मराठीत वाचा (Marathi README)](README.mr.md)
 
 ![demo](docs/demo.gif)

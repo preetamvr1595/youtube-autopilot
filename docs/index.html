@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Autopilot — 21-Skill AI YouTube Production & Growth Plugin for Claude</title>
+  <meta name="description" content="Open-source 21-skill Claude Code & Cowork plugin and Python/FFmpeg CLI that automates YouTube Shorts and long-form videos end-to-end: keyword research, hooks, multilingual AI voiceover (70+ languages incl. Hindi, Kannada, Marathi), Whisper word-level pill/pop captions, FFmpeg editing, 4 A/B thumbnails, QA, and YouTube Data API upload.">
+  <meta name="keywords" content="youtube autopilot, claude code plugin, claude skills youtube, agent skills, youtube automation python ffmpeg, whisper word captions, edge-tts kokoro voiceover, youtube shorts generator, youtube seo cli, open source youtube video generator">
+  <meta name="author" content="Preetham V R">
+  <link rel="canonical" href="https://preetamvr1595.github.io/youtube-autopilot/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouTube Autopilot — Idea to Upload-Ready Video in One Command">
+  <meta property="og:description" content="Free, local-first 21-skill Claude plugin & Python/FFmpeg pipeline for YouTube strategy, voiceover, Whisper captions, editing, A/B thumbnails, QA, and upload.">
+  <meta property="og:url" content="https://preetamvr1595.github.io/youtube-autopilot/">
+  <meta property="og:image" content="https://preetamvr1595.github.io/youtube-autopilot/social-preview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YouTube Autopilot — 21-Skill Open-Source YouTube Automation Plugin">
+  <meta name="twitter:description" content="Go from niche research and hooks to Whisper word captions, FFmpeg cuts, 4 A/B thumbnails, QA, and YouTube upload — free and local-first.">
+  <meta name="twitter:image" content="https://preetamvr1595.github.io/youtube-autopilot/social-preview.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "YouTube Autopilot",
+    "operatingSystem": "Windows, macOS, Linux",
+    "applicationCategory": "MultimediaApplication",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://preetamvr1595.github.io/youtube-autopilot/",
+    "codeRepository": "https://github.com/preetamvr1595/youtube-autopilot",
+    "downloadUrl": "https://github.com/preetamvr1595/youtube-autopilot/releases",
+    "softwareVersion": "0.2.0",
+    "description": "21-skill end-to-end YouTube production and growth plugin for Claude Code, Claude Cowork, and Python/FFmpeg CLI.",
+    "author": {
+      "@type": "Person",
+      "name": "Preetham V R",
+      "url": "https://github.com/preetamvr1595"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --border: #283147;
+      --text: #f3f5f9;
+      --muted: #9aa6be;
+      --accent: #ff2e4c;
+      --gold: #ffe600;
+      --green: #2ee59d;
+      --blue: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #171c2c 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.95rem; }
+    .hero { padding: 64px 0 40px; text-align: center; }
+    .pill-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 46, 76, 0.14);
+      border: 1px solid rgba(255, 46, 76, 0.4);
+      color: #ff8093;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.12;
+      margin: 0 auto 18px;
+      max-width: 860px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 740px;
+      margin: 0 auto 28px;
+    }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-colab { background: #f9ab00; border-color: #f9ab00; color: #111; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .demo-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .demo-frame img { width: 100%; border-radius: 10px; display: block; }
+    section { padding: 48px 0; }
+    h2 { font-size: 1.85rem; margin: 0 0 12px; letter-spacing: -0.01em; }
+    .section-lead { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card.highlight { border-color: rgba(46, 229, 157, 0.5); background: linear-gradient(180deg, rgba(46, 229, 157, 0.06), var(--surface)); }
+    .card h3 { margin: 0 0 12px; font-size: 1.15rem; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .card li { margin-bottom: 8px; }
+    .pillar-title {
+      margin: 34px 0 14px;
+      color: var(--gold);
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+    }
+    .skill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .skill code {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .skill p { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
+    pre {
+      background: #07090d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+      font-size: 0.92rem;
+      color: #e6edf3;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">YouTube Autopilot</a>
+      <nav class="nav-links">
+        <a href="#why">Why 21 Skills</a>
+        <a href="#skills">All 21 Skills</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/preetamvr1595/youtube-autopilot/blob/main/docs/SKILLS_REFERENCE.md">CLI Reference</a>
+        <a href="https://github.com/preetamvr1595/youtube-autopilot">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill-tag">v0.2.0 • MIT Open Source • Claude Code, Cowork &amp; Python CLI</div>
+      <h1>Idea to Upload-Ready YouTube Video in One Command</h1>
+      <p class="sub">
+        Most YouTube agent repos only generate text prompts. <strong>YouTube Autopilot</strong> pairs <strong>21 modular skills</strong> with real local execution: AI narration in 70+ languages (including Hindi, Kannada, Marathi, Tamil, Telugu), Whisper word-level <code>pill</code>/<code>pop</code>/<code>karaoke</code> captions, FFmpeg edits, 4 A/B thumbnails, pre-upload QA, and YouTube Data API publishing.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/preetamvr1595/youtube-autopilot">Star on GitHub</a>
+        <a class="btn btn-colab" href="https://colab.research.google.com/github/preetamvr1595/youtube-autopilot/blob/main/notebooks/youtube_autopilot_colab.ipynb">Run Free in Google Colab</a>
+        <a class="btn btn-secondary" href="https://github.com/preetamvr1595/youtube-autopilot/releases">Download Plugin ZIP</a>
+      </div>
+      <div class="demo-frame">
+        <img src="./demo.gif" alt="YouTube Autopilot generating vertical Shorts captions, Ken Burns motion, and thumbnails locally">
+      </div>
+    </section>
+
+    <section id="why">
+      <h2>Strategy-Only Prompt Repos vs. YouTube Autopilot</h2>
+      <p class="section-lead">
+        Prompt packs stop after handing you a script. YouTube Autopilot executes the entire workflow on your machine with zero paid API keys required by default.
+      </p>
+      <div class="compare">
+        <div class="card">
+          <h3>Typical Prompt-Only Skills</h3>
+          <ul>
+            <li>Markdown checklists and script prompts only</li>
+            <li>You still record or pay separately for voiceovers</li>
+            <li>You still manually edit clips, silence, and music in CapCut or Premiere</li>
+            <li>No word-level caption timing, no thumbnail rendering, no LUFS QA</li>
+            <li>Manual upload and copy-paste metadata</li>
+          </ul>
+        </div>
+        <div class="card highlight">
+          <h3>YouTube Autopilot (21 Original Skills)</h3>
+          <ul>
+            <li>Covers Strategy too: YouTube Autocomplete research, 3-second hook scoring, title+thumbnail linting, EDL pattern interrupts, retention CSV diagnostics</li>
+            <li>Free AI voiceover (<code>edge-tts</code>, offline neural <code>kokoro-onnx</code>, <code>piper</code>, OS TTS, optional ElevenLabs)</li>
+            <li>Whisper word-level <code>words.json</code>, <code>.srt</code>, and 4 burned-in styles (<code>pill</code>, <code>pop</code>, <code>karaoke</code>, <code>classic</code>)</li>
+            <li>Automated FFmpeg silence removal, 16:9→9:16 reframing, ducked music, Ken Burns slides, 4 A/B thumbnails &amp; <code>yt-qa</code> checks</li>
+            <li>YouTube Data API v3 upload with scheduling + localization into Indian &amp; global languages</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>All 21 Modular Skills</h2>
+      <p class="section-lead">Use the master orchestrator or run any single skill standalone inside Claude or from your terminal.</p>
+
+      <h3 class="pillar-title">1. Strategy, Research &amp; Pre-Production (6 Skills)</h3>
+      <div class="grid">
+        <div class="skill"><code>youtube-autopilot</code><p>Master orchestrator CLI (<code>doctor</code>, <code>new</code>, <code>build</code>, <code>polish</code>) chaining every stage into <code>ready_to_upload/</code>.</p></div>
+        <div class="skill"><code>yt-research</code><p>Mines real YouTube Autocomplete long-tail keywords and scores topic angles without any API key.</p></div>
+        <div class="skill"><code>yt-hooks</code><p>Scores opening 3s/15s hooks for word budget, curiosity gaps, and slow filler greetings.</p></div>
+        <div class="skill"><code>yt-script</code><p>Builds retention-focused scripts and scene-by-scene <code>shots.json</code> storyboards.</p></div>
+        <div class="skill"><code>yt-packaging</code><p>Lints title + thumbnail pairings for 55-char mobile truncation, overlap, and 320px legibility.</p></div>
+        <div class="skill"><code>yt-edl</code><p>Converts Whisper <code>words.json</code> into a time-coded Edit Decision List with pattern interrupts every 3–5s.</p></div>
+      </div>
+
+      <h3 class="pillar-title">2. AI Production, Captions &amp; Video Editing (7 Skills)</h3>
+      <div class="grid">
+        <div class="skill"><code>yt-voiceover</code><p>Free neural &amp; OS narration (<code>edge</code>, <code>kokoro</code>, <code>local</code>, <code>piper</code>, optional <code>elevenlabs</code>) across 70+ languages.</p></div>
+        <div class="skill"><code>yt-captions</code><p>Generates word-level <code>words.json</code>, balanced <code>.srt</code>, and burned-in <code>pill</code>, <code>pop</code>, <code>karaoke</code>, and <code>classic</code> styles.</p></div>
+        <div class="skill"><code>yt-stock-media</code><p>Fetches royalty-free photos/clips from Pexels, Pixabay, or keyless Wikimedia Commons + <code>licences.json</code>.</p></div>
+        <div class="skill"><code>yt-edit</code><p>FFmpeg silence removal, 16:9→9:16 reframe, auto-ducked music, Ken Burns + <code>xfade</code> assembly, and studio beat slides.</p></div>
+        <div class="skill"><code>yt-thumbnail</code><p>Generates 4 high-contrast 1280×720 (&lt;2 MB) A/B thumbnails with Anton typography and optional <code>rembg</code> cutout.</p></div>
+        <div class="skill"><code>yt-shorts-clipper</code><p>Finds high-density transcript moments and cuts vertical 9:16 captioned Shorts from long videos.</p></div>
+        <div class="skill"><code>yt-brand</code><p>Creates reusable channel <code>brand.json</code> presets (colors, fonts, voice, language, caption style).</p></div>
+      </div>
+
+      <h3 class="pillar-title">3. QA, Localization &amp; Channel Growth (8 Skills)</h3>
+      <div class="grid">
+        <div class="skill"><code>yt-qa</code><p>Pre-upload validator checking resolution, aspect ratio, duration, audio LUFS, black frames, SRT, and thumbnail size.</p></div>
+        <div class="skill"><code>yt-seo</code><p>Generates click-worthy titles, descriptions, tags, hashtags, pinned comments, and <code>chapters.py</code> timestamps.</p></div>
+        <div class="skill"><code>yt-upload</code><p>Uploads video, thumbnail, captions, playlist assignment, AI-content flag, and scheduled publish via YouTube Data API v3.</p></div>
+        <div class="skill"><code>yt-localize</code><p>Clones a project for Hindi, Kannada, Marathi, Tamil, Telugu, Spanish, etc. with localized voice and font config.</p></div>
+        <div class="skill"><code>yt-repurpose</code><p>Exports cross-platform copy for Shorts, Reels, LinkedIn, and X plus safe-zone preview overlays.</p></div>
+        <div class="skill"><code>yt-calendar</code><p>Plans multi-day batch publishing schedules and generates RFC3339 UTC <code>--publish-at</code> timestamps.</p></div>
+        <div class="skill"><code>yt-retention</code><p>Analyzes YouTube Studio retention CSVs or <code>words.json</code> speaking pace/dead-air risks.</p></div>
+        <div class="skill"><code>yt-analytics</code><p>Parses YouTube Studio Table CSV exports to rank top vs. low-CTR videos and guide your next hook.</p></div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quick Start (60 Seconds)</h2>
+      <p class="section-lead">Install Python 3.10+ and FFmpeg, then run either inside Claude Code / Cowork or directly via the CLI.</p>
+      <pre>git clone https://github.com/preetamvr1595/youtube-autopilot.git
+cd youtube-autopilot
+pip install -r requirements.txt
+
+# 1. Verify environment &amp; FFmpeg
+python skills/youtube-autopilot/scripts/autopilot.py doctor
+
+# 2. Scaffold and build a vertical Short with studio motion cards + pill captions
+python skills/youtube-autopilot/scripts/autopilot.py new my-short --format shorts --lang en
+python skills/youtube-autopilot/scripts/autopilot.py build my-short</pre>
+      <p>
+        Need every flag and script example? Read the full <a href="https://github.com/preetamvr1595/youtube-autopilot/blob/main/docs/SKILLS_REFERENCE.md">21-Skill CLI Reference</a> or try the <a href="https://colab.research.google.com/github/preetamvr1595/youtube-autopilot/blob/main/notebooks/youtube_autopilot_colab.ipynb">1-Click Google Colab Notebook</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>MIT License • Built by <a href="https://github.com/preetamvr1595">Preetham V R</a></span>
+    <span><a href="https://github.com/preetamvr1595/youtube-autopilot/issues">Good First Issues Welcome</a> • <a href="https://github.com/preetamvr1595/youtube-autopilot/releases">Releases</a></span>
+  </footer>
+</body>
+</html>

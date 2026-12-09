@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://preetamvr1595.github.io/youtube-autopilot/sitemap.xml
