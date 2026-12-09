@@ -3,12 +3,15 @@
 
 # 🎬 YouTube Autopilot
 
-**Idea → script → voice → captions → edit → thumbnail → SEO → upload-ready. One plugin for Claude.**
+**21-Skill End-to-End YouTube Production & Growth Plugin for Claude Code and Cowork.**
 
-Free by default · Runs on your computer · Shorts + long videos · Hindi, English & 90+ languages
+**Research → Hooks → Script → AI Voice → Whisper Captions → FFmpeg Edit → Thumbnails → QA → Upload → Analytics.**
+
+Free by default · Runs locally on Windows, macOS & Linux · Shorts + long videos · Hindi, Kannada, Marathi, Tamil, Telugu, English & 90+ languages
 
 [![CI](https://github.com/preetamvr1595/youtube-autopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/preetamvr1595/youtube-autopilot/actions)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/preetamvr1595/youtube-autopilot/blob/main/notebooks/youtube_autopilot_colab.ipynb)
+![Skills](https://img.shields.io/badge/skills-21-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
@@ -18,76 +21,93 @@ Free by default · Runs on your computer · Shorts + long videos · Hindi, Engli
 
 </div>
 
-## What it does
+## What makes YouTube Autopilot different
 
-Tell Claude *"make a 40-second Short about X"* or hand it a raw recording. It runs the whole production line and leaves a `ready_to_upload/` folder.
+Most YouTube skill packs stop at writing prompts or checklists. **YouTube Autopilot** gives you **both** creator strategy/analytics **and** real local media production (`FFmpeg` + `faster-whisper` + free AI TTS + Pillow)—turning a 1-line idea or raw video into a `ready_to_upload/` folder for **\$0/month**.
 
-| Stage | What you get |
+## 21 Skills Included
+
+### 1. Strategy, Research & Packaging
+| Skill | What it does |
 |---|---|
-| 📝 **Script** | Hook options, retention-tuned script, shot list |
-| 🎙️ **Voiceover** | Free AI voice (`edge-tts`), offline neural (`kokoro`), OS fallback, `piper`, or ElevenLabs. Hindi, Kannada, Marathi, Tamil, Telugu, Bengali, Spanish, 70+ languages |
-| 🎞️ **Stock Media** | Royalty-free B-roll from Pexels, Pixabay, or Wikimedia Commons (no key needed) + `licences.json` |
-| 💬 **Captions** | Whisper word-level timing → *pill* (2–4 word active box + emoji pops), bounce *pop*, *karaoke*, or *classic* + `.srt` |
-| ✂️ **Editing** | Silence + filler cut, 16:9→9:16, auto-ducked music/ambient pad, `-16 LUFS` loudness, Ken Burns motion + `xfade` transitions, studio beat slides when `assets/` is empty |
-| 🎨 **Brand & QA** | Reusable `brand.json` channel kit + pre-upload `yt-qa` checks (LUFS, black frames, resolution, safe thumbnails) |
-| 🖼️ **Thumbnails** | 4 A/B variants, 1280×720, under 2 MB, bundled `Anton` bold font, optional subject cutout |
-| 🔎 **SEO** | Titles, description, tags, chapters, pinned comment |
-| 📱 **Shorts clipper** | Long video/podcast → best moments → captioned vertical Shorts |
-| 🚀 **Upload** | Official YouTube API with scheduling, playlists & `--ai-content` disclosure (private by default) |
+| 🔍 **`yt-research`** | Mines real YouTube Autocomplete long-tail keywords (no API key) & scores topic ideas |
+| 🪝 **`yt-hooks`** | Scores first 3s/15s hooks for filler intros, curiosity gaps & pacing |
+| 📝 **`yt-script`** | Retention-tuned scripts, hook options & scene-by-scene `shots.json` |
+| 🎯 **`yt-packaging`** | Lints title + thumbnail pairing for truncation, keyword overlap & `320px` phone legibility |
+| 🎨 **`yt-brand`** | Reusable `brand.json` channel kit (accent color, font, caption style, voice) |
+| 📅 **`yt-calendar`** | Batch content planner generating UTC `--publish-at` schedule slots |
+
+### 2. Production & Editing
+| Skill | What it does |
+|---|---|
+| 🎙️ **`yt-voiceover`** | Free AI voices (`edge-tts`), offline neural (`kokoro`), OS speech, `piper`, or ElevenLabs across Hindi, Kannada, Marathi, Tamil, Telugu, Bengali, Spanish & 70+ languages |
+| 🎞️ **`yt-stock-media`** | Royalty-free B-roll from Pexels, Pixabay, or zero-key Wikimedia Commons + `licences.json` |
+| 📋 **`yt-edl`** | Converts `words.json` into a time-coded Edit Decision List (`edl.json`) with pattern interrupts every 3–5s |
+| ✂️ **`yt-edit`** | Silence & hesitation-filler removal, 16:9→9:16 reframe, auto-ducked music/ambient pad, `-16 LUFS` loudness, Ken Burns motion + `xfade` transitions, studio beat slides when `assets/` is empty |
+| 💬 **`yt-captions`** | Whisper word-level timing → CapCut-style *pill* (with emoji pops), bounce *pop*, *karaoke*, or *classic* + `.srt` (HarfBuzz Indic & RTL support) |
+| 🖼️ **`yt-thumbnail`** | 4 A/B variants (`1280×720`, `< 2 MB`), bundled `Anton` bold font, optional subject cutout |
+
+### 3. QA, Distribution & Growth Analytics
+| Skill | What it does |
+|---|---|
+| ✅ **`yt-qa`** | Automated pre-upload checks: resolution, duration, `-16 LUFS`, black frames, SRT & thumbnails |
+| 🔎 **`yt-seo`** | Click-worthy titles, description, tags, validated chapters & pinned comment |
+| 📱 **`yt-shorts-clipper`** | Long video/podcast → scored highlight candidates → captioned vertical Shorts |
+| 🌍 **`yt-localize`** | Clones & preps multi-language dub/subtitle projects (`hi`, `kn`, `mr`, `ta`, `te`, `es`...) |
+| 🔁 **`yt-repurpose`** | Cross-platform captions (Shorts, Reels, LinkedIn, X) + `safezone_preview.png` |
+| 🚀 **`yt-upload`** | Official YouTube Data API v3 upload, scheduling, playlists & `--ai-content` disclosure |
+| 📉 **`yt-retention`** | Audits YouTube retention CSV drop-offs & `words.json` speaking-pace / dead-air risks |
+| 📊 **`yt-analytics`** | Parses YouTube Studio CSV exports to rank winners & low-CTR packaging opportunities |
+| 🤖 **`youtube-autopilot`** | Master coordinator (`autopilot.py`: `doctor`, `new`, `build --from`, `polish`) |
 
 ## Install
 
+**Try in browser (no install):** click the **Open in Colab** badge above.
+
 **Claude Code**
-```
+```text
 /plugin marketplace add preetamvr1595/youtube-autopilot
 /plugin install youtube-autopilot@youtube-autopilot
 ```
 
-**Claude desktop / Cowork:** download `youtube-autopilot.zip` from [Releases](../../releases), add it as a plugin, and open a local workspace folder (note: this runs FFmpeg & Python locally, so use **Claude Code** or **Cowork**, not plain `claude.ai` web chat).
+**Claude Desktop / Cowork:** download `youtube-autopilot.zip` from [Releases](../../releases), add it as a plugin, and open a local workspace folder *(note: runs FFmpeg & Python locally, so use **Claude Code** or **Cowork**, not plain `claude.ai` web chat)*.
 
 **Then, once (anywhere on your computer):**
 ```bash
 pip install pillow faster-whisper edge-tts   # + install FFmpeg: https://ffmpeg.org/download.html
 ```
-*(Optional: run `python scripts/autopilot.py doctor` inside the plugin folder to verify all tools.)*
 
 ## Use it
 
 Just talk to Claude:
-- *"Make a 45-second Short in Hindi about 3 habits of rich people. Use the images in ./assets."*
-- *"Here's my recording. Cut the silences, make it vertical, add pop captions."*
+- *"Make a 45-second Short in Hindi about 3 habits of rich people."*
+- *"Score my hook, research keywords for 'python automation', and build a Short with pill captions."*
+- *"Here's my recording. Cut silences and fillers, make it vertical, run QA, and check packaging."*
 - *"Turn this 40-minute podcast into 5 Shorts."*
-- *"Give me 4 thumbnails and 5 title options for this script."*
 
-Or run the pipeline yourself:
+Or run the CLI directly:
 ```bash
-python scripts/autopilot.py new my-video --format shorts --lang en
-# write my-video/script.txt, drop images/clips in my-video/assets/
+python scripts/autopilot.py new my-video --format shorts --lang en --style pill
+# write my-video/script.txt (assets/ is optional — auto-generates studio motion cards if empty)
 python scripts/autopilot.py build my-video          # → my-video/ready_to_upload/
-python scripts/autopilot.py polish recording.mp4    # your own footage → cut + vertical + captions
+python scripts/autopilot.py polish recording.mp4    # your own footage → cut + vertical + captions + QA
 ```
 
-Every script also works alone and has `--help`.
-
-## Why this is different
-- **Free and private by default.** No subscription needed to get a finished video.
-- **Everything is a plain script + a skill file.** Read it, fork it, extend it.
-- **Multilingual first.** Voice, captions, and fonts are built for non-English creators too.
-- **Honest automation.** You approve the creative choices; it removes the grind. Nothing uploads without your confirmation.
+Every script across all 21 skills works standalone and supports `--help`.
 
 ## Roadmap
-- [x] Auto b-roll from free stock APIs (Pexels/Pixabay)
-- [x] Studio motion-graphic beat slides + `xfade` transitions + ambient pad when no assets supplied
-- [ ] Face-tracking reframe for Shorts
-- [ ] More caption styles + emoji pops
-- [ ] Auto-translate + dub into other languages
-- [ ] Batch mode / content calendar
-- [ ] Analytics-driven title & thumbnail suggestions
+- [x] Auto b-roll from free stock APIs (Pexels/Pixabay/Wikimedia)
+- [x] Studio motion-graphic beat slides + `xfade` transitions + ambient pad
+- [x] Active-word `pill` captions + emoji pops (thanks `@zaytrillinaudio`)
+- [x] Pre-upload QA (`yt-qa`), brand kit (`yt-brand`), research, hooks, packaging lint, EDL, retention & analytics
+- [ ] Face-tracking reframe for Shorts ([Issue #1](../../issues/1))
+- [ ] Transition SFX (`whoosh`, `pop`, `ding`) ([Issue #3](../../issues/3))
+- [ ] More regional README translations ([Issue #5](../../issues/5))
 
-Vote on or add ideas in [Issues](../../issues). See [CONTRIBUTING.md](CONTRIBUTING.md) - new caption styles and thumbnail templates are great first PRs.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and our `good first issue` tickets in [Issues](../../issues).
 
 ## Responsible use
-Only use footage, images, and music you have rights to. Disclose realistic AI-generated content per YouTube's policy. Don't clone voices without consent.
+Only use footage, images, and music you have rights to. Disclose realistic AI-generated content per YouTube's policy (`--ai-content`). Don't clone voices without consent.
 
 ## License
-MIT
+MIT — Preetham V R

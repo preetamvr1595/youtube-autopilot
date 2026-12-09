@@ -15,21 +15,30 @@ Run `autopilot.py doctor` inside this skill's `scripts/` folder (in a cloned rep
 2. **Starting point**: only an idea / a finished script / their own footage?
 3. **Language + voice**: default English with the free voice; offer Hindi, Kannada, Marathi, Tamil, Telugu, Bengali, Spanish, etc. (see `yt-voiceover`).
 
-## Pipeline - which skill for which stage
-| Stage | Skill | Output |
+## Pipeline - 21 skills across the full creator lifecycle
+| Phase | Skill | Output |
 |---|---|---|
-| Channel branding (optional) | `yt-brand` | `brand.json` |
-| Idea + script + shot list | `yt-script` | `script.txt`, `shots.json` |
-| Stock footage / B-roll | `yt-stock-media` | `assets/*`, `licences.json` |
-| Voiceover | `yt-voiceover` | `voice.mp3` |
-| Visual generator (if installed) | `faceless-shorts` / `stickman` | animated scenes (optional) |
-| Edit / assemble video | `yt-edit` | `raw.mp4` |
-| Captions | `yt-captions` | `words.json`, `.srt`, `.ass`, `final.mp4` |
-| Thumbnails (A/B variants) | `yt-thumbnail` | 4 JPGs |
-| Pre-upload QA check | `yt-qa` | pass/fail report |
-| Title, description, tags, chapters | `yt-seo` | `seo.md` |
-| Long video -> Shorts | `yt-shorts-clipper` | `short_*.mp4` |
-| Publish | `yt-upload` | video URL |
+| Strategy & Planning | `yt-research` | `research.json` (YouTube Autocomplete keywords + scored angles) |
+| Strategy & Planning | `yt-hooks` | `hooks.json` (first 3s/15s retention score + variants) |
+| Strategy & Planning | `yt-script` | `script.txt`, `shots.json` |
+| Strategy & Planning | `yt-packaging` | `packaging.json` (title + thumbnail non-overlap & legibility lint) |
+| Strategy & Planning | `yt-brand` | `brand.json` (channel colors, font, style, voice defaults) |
+| Strategy & Planning | `yt-calendar` | `calendar.json` (batch schedule slots & UTC timestamps) |
+| Production & Editing | `yt-voiceover` | `voice.mp3` (`edge-tts`, offline `kokoro`, OS speech, `piper`, ElevenLabs) |
+| Production & Editing | `yt-stock-media` | `assets/*`, `licences.json` (Pexels, Pixabay, Wikimedia Commons) |
+| Production & Editing | `yt-edl` | `edl.json` (pattern-interrupt edit decision list every 3–5s) |
+| Production & Editing | `faceless-shorts` / `stickman` | optional visual scene generator if installed |
+| Production & Editing | `yt-edit` | `raw.mp4` (`silence_cut`, `reframe`, `assemble`, `slides`, `mix_music`) |
+| Production & Editing | `yt-captions` | `words.json`, `.srt`, `.ass`, `final.mp4` (`pill`, `pop`, `karaoke`, `classic`) |
+| Production & Editing | `yt-thumbnail` | 4 A/B JPGs (`1280x720 < 2 MB`) |
+| QA & Distribution | `yt-qa` | pre-upload LUFS, black-frame, resolution & SRT check |
+| QA & Distribution | `yt-seo` | `seo.md`, validated `chapters` |
+| QA & Distribution | `yt-shorts-clipper` | `short_*.mp4` from long videos/podcasts |
+| QA & Distribution | `yt-localize` | localized sibling projects (`hi`, `kn`, `mr`, `ta`, `te`, `es`...) |
+| QA & Distribution | `yt-repurpose` | `posts.md`, `safezone_preview.png` (Reels, LinkedIn, X) |
+| QA & Distribution | `yt-upload` | YouTube Data API upload & scheduling |
+| Post-Publish Growth | `yt-retention` | `retention_report.json` (drop-offs & WPM audit) |
+| Post-Publish Growth | `yt-analytics` | `analytics_summary.json` (CTR & winner analysis) |
 
 ## Fast paths
 - **Faceless video from a script**: `python skills/youtube-autopilot/scripts/autopilot.py new NAME --format shorts`, write `script.txt`, optionally drop images/clips in `assets/` (if empty, clean beat slides are auto-generated), then `python skills/youtube-autopilot/scripts/autopilot.py build NAME`.
