@@ -22,6 +22,9 @@ def localize(src_dir, lang, out_dir, script_file=None):
         cfg.pop("font", None)  # let HarfBuzz / system Indic fonts resolve per target script
     (dst / "project.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    if (src / "shots.json").exists():
+        shutil.copy2(src / "shots.json", dst / "shots.json")
+
     if script_file and Path(script_file).exists():
         shutil.copy2(script_file, dst / "script.txt")
     elif (src / "script.txt").exists():
@@ -32,14 +35,22 @@ def localize(src_dir, lang, out_dir, script_file=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("project", help="source project folder")
-    ap.add_argument("--lang", required=True, help="target language code (hi, kn, mr, ta, te, es...)")
-    ap.add_argument("--out-dir", help="destination folder (default: <project>-<lang>)")
+    ap.add_argument("--lang", help="single target language code (hi, kn, mr, ta, te, es...)")
+    ap.add_argument("--langs", help="comma-separated batch target languages (e.g. hi,kn,mr,es)")
+    ap.add_argument("--out-dir", help="destination folder for single --lang (default: <project>-<lang>)")
     ap.add_argument("--script", help="optional pre-translated script.txt")
     a = ap.parse_args()
 
-    out = a.out_dir or f"{a.project}-{a.lang}"
-    dst = localize(a.project, a.lang, out, a.script)
-    print(f"Localized workspace ready -> {dst}/ (translate script.txt if needed, then run autopilot.py build {dst})")
+    langs = [x.strip() for x in (a.langs or "").split(",") if x.strip()]
+    if not langs and a.lang:
+        langs = [a.lang]
+    if not langs:
+        ap.error("provide --lang CODE or --langs CODE1,CODE2")
+
+    for lang in langs:
+        out = a.out_dir if (a.out_dir and len(langs) == 1) else f"{a.project}-{lang}"
+        dst = localize(a.project, lang, out, a.script if len(langs) == 1 else None)
+        print(f"Localized workspace ready -> {dst}/ (translate script.txt if needed, then run autopilot.py build {dst})")
 
 
 if __name__ == "__main__":
