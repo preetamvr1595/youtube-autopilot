@@ -88,7 +88,8 @@ def write_srt(words, path, per_line=7):
 
 
 def build_ass(words, fmt="shorts", style="pop", font="Arial", per_line=None,
-              primary="FFFFFF", highlight="FFE600"):
+              primary="FFFFFF", highlight="FFE600", keywords=None):
+    kw_set = {k.strip().lower() for k in (keywords or []) if k.strip()}
     W, H = (1080, 1920) if fmt == "shorts" else (1920, 1080)
     size = 114 if fmt == "shorts" else 64
     margin_v = 500 if fmt == "shorts" else 80
@@ -147,7 +148,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 end = min(max(end, w["start"] + 0.08), nxt)
             txt = w["word"].upper() if fmt == "shorts" else w["word"]
             clean = txt.strip(".,?!:;।")
-            punch = (clean.isdigit() or len(clean) >= 7 or i % 4 == 2)
+            punch = (clean.isdigit() or len(clean) >= 7 or clean.lower() in kw_set or i % 4 == 2)
             col_tag = f"\\c{hi_bgr}&" if punch else ""
             ev.append(f"Dialogue: 0,{_ass_time(w['start'])},{_ass_time(end)},Default,,0,0,0,,"
                       f"{{\\fscx72\\fscy72{col_tag}\\t(0,75,\\fscx108\\fscy108)\\t(75,150,\\fscx100\\fscy100)}}{txt}")
@@ -162,7 +163,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     parts.append(f"{{\\k{dur}}}{w['word']}")
                 text = " ".join(parts)
             else:
-                text = " ".join(w["word"] for w in line)
+                hi_bgr = bgr(highlight)
+                parts = []
+                for w in line:
+                    clean = w["word"].strip(".,?!:;।").lower()
+                    if clean in kw_set:
+                        parts.append(f"{{\\1c{hi_bgr}&\\b1}}{w['word']}{{\\r}}")
+                    else:
+                        parts.append(w["word"])
+                text = " ".join(parts)
             ev.append(f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{text}")
     return head + "\n".join(ev) + "\n"
 
@@ -179,6 +188,8 @@ def main():
     ap.add_argument("--font", default="Arial", help="font family; use 'Noto Sans Devanagari' for Hindi")
     ap.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     ap.add_argument("--per-line", type=int)
+    ap.add_argument("--highlight", default="FFE600", help="accent hex color (default FFE600)")
+    ap.add_argument("--keywords", default="", help="comma-separated words to highlight in accent color")
     a = ap.parse_args()
 
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
@@ -191,7 +202,11 @@ def main():
         ap.error("give a media file or --words-json")
     (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
     write_srt(words, out / "captions.srt")
-    (out / "captions.ass").write_text(build_ass(words, a.format, a.style, a.font, a.per_line), encoding="utf-8")
+    kw_list = [k.strip() for k in a.keywords.split(",") if k.strip()]
+    (out / "captions.ass").write_text(
+        build_ass(words, a.format, a.style, a.font, a.per_line, highlight=a.highlight.lstrip("#"), keywords=kw_list),
+        encoding="utf-8",
+    )
     print(f"{len(words)} words -> {out}/words.json, captions.srt, captions.ass")
 
 
