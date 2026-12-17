@@ -4,10 +4,33 @@
   python stock.py "student studying, notebook" --out-dir assets/ --format shorts
   python stock.py --shots shots.json --out-dir assets/ --format shorts
 """
-import argparse, json, os, urllib.parse, urllib.request
+import argparse, json, os, textwrap, urllib.parse, urllib.request
 from pathlib import Path
 
-UA = {"User-Agent": "youtube-autopilot/0.1 (https://github.com/preetamvr1595/youtube-autopilot)"}
+UA = {"User-Agent": "youtube-autopilot/0.3 (https://github.com/preetamvr1595/youtube-autopilot)"}
+
+
+def _fallback_card(query, stem, fmt, idx):
+    """Render an offline visual card when stock APIs are unavailable or offline."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = (1080, 1920) if fmt == "shorts" else (1920, 1080)
+    palettes = [((18, 22, 38), (48, 86, 168)), ((28, 18, 38), (168, 46, 98)), ((16, 32, 28), (38, 148, 118))]
+    c1, c2 = palettes[(idx - 1) % len(palettes)]
+    img = Image.new("RGB", (W, H), c1)
+    d = ImageDraw.Draw(img)
+    for y in range(0, H, 8):
+        t = y / H
+        col = tuple(int(c1[k] * (1 - t) + c2[k] * t) for k in range(3))
+        d.rectangle((0, y, W, y + 8), fill=col)
+    label = textwrap.fill(query.upper(), width=16 if fmt == "shorts" else 26)
+    try:
+        f = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 72 if fmt == "shorts" else 84)
+    except Exception:
+        f = ImageFont.load_default()
+    d.multiline_text((W // 2, H // 2), label, fill=(248, 250, 252), font=f, anchor="mm", align="center")
+    out = f"{stem}.png"
+    img.save(out)
+    return {"file": Path(out).name, "source": "Offline Generated Card", "license": "CC0 / Self-Generated", "url": ""}
 
 
 def _get_json(url, headers=None):
@@ -79,6 +102,7 @@ def main():
     ap.add_argument("queries", nargs="?", help="comma-separated search terms")
     ap.add_argument("--shots", help="shots.json with 'visual' descriptions")
     ap.add_argument("--out-dir", default="assets"); ap.add_argument("--format", choices=["shorts", "long"], default="shorts")
+    ap.add_argument("--fallback-cards", action="store_true", help="generate offline styled cards when APIs/network are unavailable")
     a = ap.parse_args()
 
     if a.shots:
@@ -93,7 +117,13 @@ def main():
     log = []
     for i, q in enumerate(qs, 1):
         stem = out / f"stock_{i:02}"
-        item = _pexels(q, stem, a.format, pkey) if pkey else (_pixabay(q, stem, xkey) if xkey else _wikimedia(q, stem))
+        item = None
+        try:
+            item = _pexels(q, stem, a.format, pkey) if pkey else (_pixabay(q, stem, xkey) if xkey else _wikimedia(q, stem))
+        except Exception:
+            item = None
+        if not item and a.fallback_cards:
+            item = _fallback_card(q, stem, a.format, i)
         if item:
             item["query"] = q
             log.append(item)
