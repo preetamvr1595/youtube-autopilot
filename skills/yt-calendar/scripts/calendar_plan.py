@@ -4,7 +4,7 @@
   python calendar_plan.py init --topics "3 AI Habits,5 Python Tips,Hindi Workflow" --start 2026-12-10 --out calendar.json
   python calendar_plan.py list calendar.json
 """
-import argparse, json
+import argparse, csv, json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,6 +33,29 @@ def list_cal(a):
         print(f"#{it['slot']:02d} [{it['status']:9s}] {it['publish_at']} ({it['format']}/{it['lang']}) {it['topic']}")
 
 
+def mark_cal(a):
+    p = Path(a.calendar)
+    items = json.loads(p.read_text(encoding="utf-8"))
+    found = False
+    for it in items:
+        if it["slot"] == a.slot:
+            it["status"] = a.status
+            found = True
+    if not found:
+        raise SystemExit(f"Slot #{a.slot} not found in {a.calendar}")
+    p.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Updated slot #{a.slot} -> {a.status}")
+
+
+def export_csv(a):
+    items = json.loads(Path(a.calendar).read_text(encoding="utf-8"))
+    with open(a.out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["slot", "topic", "format", "lang", "publish_at", "status"])
+        w.writeheader()
+        w.writerows(items)
+    print(f"Exported {len(items)} rows -> {a.out}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -49,6 +72,18 @@ def main():
     ls = sub.add_parser("list")
     ls.add_argument("calendar")
     ls.set_defaults(fn=list_cal)
+
+    mk = sub.add_parser("mark", help="update status of a slot")
+    mk.add_argument("calendar")
+    mk.add_argument("--slot", type=int, required=True)
+    mk.add_argument("--status", choices=["idea", "built", "scheduled", "published"], required=True)
+    mk.set_defaults(fn=mark_cal)
+
+    ex = sub.add_parser("export-csv", help="export calendar.json to CSV for Sheets/Notion")
+    ex.add_argument("calendar")
+    ex.add_argument("--out", default="calendar.csv")
+    ex.set_defaults(fn=export_csv)
+
     a = ap.parse_args(); a.fn(a)
 
 
