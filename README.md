@@ -11,11 +11,12 @@ Free by default · Runs locally on Windows, macOS & Linux · Shorts + long video
 
 [![CI](https://github.com/preetamvr1595/youtube-autopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/preetamvr1595/youtube-autopilot/actions)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/preetamvr1595/youtube-autopilot/blob/main/notebooks/youtube_autopilot_colab.ipynb)
+![Version](https://img.shields.io/badge/version-v0.3.0-red)
 ![Skills](https://img.shields.io/badge/skills-21-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
-🌐 **[Project Website](https://preetamvr1595.github.io/youtube-autopilot/)** • 📖 **[21-Skill CLI Reference](docs/SKILLS_REFERENCE.md)** • 📈 **[Launch & Growth Playbook](docs/GROWTH.md)**
+🌐 **[Project Website](https://preetamvr1595.github.io/youtube-autopilot/)** • 📖 **[21-Skill CLI Reference](docs/SKILLS_REFERENCE.md)** • 📝 **[Changelog](CHANGELOG.md)** • 📈 **[Growth Playbook](docs/GROWTH.md)**
 
 [🌐 हिंदी में पढ़ें (Hindi README)](README.hi.md) · [🌐 मराठीत वाचा (Marathi README)](README.mr.md)
 

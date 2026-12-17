@@ -14,8 +14,9 @@ Runs environment diagnostics, scaffolds projects, builds complete exports into `
 ```bash
 python skills/youtube-autopilot/scripts/autopilot.py doctor
 python skills/youtube-autopilot/scripts/autopilot.py new my-video --format shorts --lang en
-python skills/youtube-autopilot/scripts/autopilot.py build my-video [--from edit]
-python skills/youtube-autopilot/scripts/autopilot.py polish recording.mp4 --format shorts
+python skills/youtube-autopilot/scripts/autopilot.py build my-video [--from edit] [--resume] [--sfx]
+python skills/youtube-autopilot/scripts/autopilot.py polish recording.mp4 --format shorts [--reframe auto]
+python skills/youtube-autopilot/scripts/autopilot.py studio [--root .] [--port 8765]
 ```
 
 ### 2. `yt-research`
@@ -35,7 +36,11 @@ python skills/yt-hooks/scripts/hooks.py --text "Stop wasting hours editing Short
 ```
 
 ### 4. `yt-script`
-Skill specification (`skills/yt-script/SKILL.md`) for retention-optimized YouTube scripts, spoken word budgets (~2.5 words/sec), and scene-by-scene `shots.json` storyboards in any language.
+Skill specification (`skills/yt-script/SKILL.md`) for retention-optimized YouTube scripts, spoken word budgets (~2.5 words/sec), and scene-by-scene `shots.json` storyboards in any language, plus `rescale_shots.py` to sync shot timings to real `voice.mp3` length:
+
+```bash
+python skills/yt-script/scripts/rescale_shots.py shots.json --audio voice.mp3 --out shots.json
+```
 
 ### 5. `yt-packaging`
 Audits title + thumbnail pairings together: checks title truncation (<55 chars), thumbnail word count, non-redundancy between title and thumbnail copy, and mobile 320px legibility.
@@ -89,11 +94,13 @@ python skills/yt-stock-media/scripts/stock.py --shots shots.json --out-dir asset
 Modular FFmpeg toolkit for faceless assembly, silence removal, 16:9->9:16 reframing, ducked background music, studio beat slides, and B-roll retrieval.
 
 ```bash
-python skills/yt-edit/scripts/assemble.py voice.mp3 raw.mp4 --assets assets/ --format shorts
+python skills/yt-edit/scripts/assemble.py voice.mp3 raw.mp4 --assets assets/ --format shorts [--edl edl.json] [--sfx]
 python skills/yt-edit/scripts/assemble.py voice.mp3 raw.mp4 --script script.txt --format shorts --ambient
+python skills/yt-edit/scripts/sfx.py generate --out-dir sfx/
+python skills/yt-edit/scripts/sfx.py mix voice.mp3 voice_sfx.wav --edl edl.json
 python skills/yt-edit/scripts/slides.py --script script.txt --out-dir slides/ --format shorts
 python skills/yt-edit/scripts/silence_cut.py in.mp4 cut.mp4 --noise -35 --min-silence 0.45 --pad 0.08
-python skills/yt-edit/scripts/reframe.py wide.mp4 short.mp4 --mode blur
+python skills/yt-edit/scripts/reframe.py wide.mp4 short.mp4 --mode auto --normalize
 python skills/yt-edit/scripts/mix_music.py raw.mp4 bgm.mp3 with_music.mp4 --music-vol 0.25
 python skills/yt-edit/scripts/broll.py --shots shots.json --out-dir assets/ --format shorts
 ```
@@ -135,9 +142,10 @@ python skills/yt-qa/scripts/qa.py video.mp4 --format long
 ```
 
 ### 15. `yt-seo`
-Formats YouTube chapter timestamps from JSON milestones (`chapters.py`), paired with SEO prompt guidance in `skills/yt-seo/SKILL.md` for titles, descriptions, tags, hashtags, and pinned comments.
+Generates repeatable `seo.md` + `tags.json` offline (`seo_pack.py`) and formats YouTube chapter timestamps (`chapters.py`), paired with SEO prompt guidance in `skills/yt-seo/SKILL.md`.
 
 ```bash
+python skills/yt-seo/scripts/seo_pack.py --title "3 AI Habits" --script script.txt --out-dir ready_to_upload/
 python skills/yt-seo/scripts/chapters.py chapters.json
 ```
 

@@ -32,7 +32,7 @@
     "url": "https://preetamvr1595.github.io/youtube-autopilot/",
     "codeRepository": "https://github.com/preetamvr1595/youtube-autopilot",
     "downloadUrl": "https://github.com/preetamvr1595/youtube-autopilot/releases",
-    "softwareVersion": "0.2.0",
+    "softwareVersion": "0.3.0",
     "description": "21-skill end-to-end YouTube production and growth plugin for Claude Code, Claude Cowork, and Python/FFmpeg CLI.",
     "author": {
       "@type": "Person",
@@ -219,7 +219,7 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="pill-tag">v0.2.0 • MIT Open Source • Claude Code, Cowork &amp; Python CLI</div>
+      <div class="pill-tag">v0.3.0 • Web Studio UI + Offline CC0 SFX • MIT Open Source</div>
       <h1>Idea to Upload-Ready YouTube Video in One Command</h1>
       <p class="sub">
         Most YouTube agent repos only generate text prompts. <strong>YouTube Autopilot</strong> pairs <strong>21 modular skills</strong> with real local execution: AI narration in 70+ languages (including Hindi, Kannada, Marathi, Tamil, Telugu), Whisper word-level <code>pill</code>/<code>pop</code>/<code>karaoke</code> captions, FFmpeg edits, 4 A/B thumbnails, pre-upload QA, and YouTube Data API publishing.
@@ -311,9 +311,12 @@ pip install -r requirements.txt
 # 1. Verify environment &amp; FFmpeg
 python skills/youtube-autopilot/scripts/autopilot.py doctor
 
-# 2. Scaffold and build a vertical Short with studio motion cards + pill captions
+# 2. Scaffold and build a vertical Short with studio motion cards, SFX, SEO &amp; pill captions
 python skills/youtube-autopilot/scripts/autopilot.py new my-short --format shorts --lang en
-python skills/youtube-autopilot/scripts/autopilot.py build my-short</pre>
+python skills/youtube-autopilot/scripts/autopilot.py build my-short --sfx --resume
+
+# 3. Inspect video, 2x2 A/B thumbnail grid, captions &amp; QA report in your browser
+python skills/youtube-autopilot/scripts/autopilot.py studio</pre>
       <p>
         Need every flag and script example? Read the full <a href="https://github.com/preetamvr1595/youtube-autopilot/blob/main/docs/SKILLS_REFERENCE.md">21-Skill CLI Reference</a> or try the <a href="https://colab.research.google.com/github/preetamvr1595/youtube-autopilot/blob/main/notebooks/youtube_autopilot_colab.ipynb">1-Click Google Colab Notebook</a>.
       </p>
