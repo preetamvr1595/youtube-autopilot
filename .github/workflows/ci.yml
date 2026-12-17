@@ -13,3 +13,4 @@ jobs:
       - run: python tests/smoke_test.py
       - run: python tests/test_captions_pill.py
       - run: python tests/test_skills_suite.py
+      - run: python tests/test_v03_features.py

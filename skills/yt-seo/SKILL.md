@@ -5,7 +5,8 @@ description: Create YouTube SEO packages - click-worthy titles, descriptions, ta
 
 # SEO pack
 
-Input: `script.txt` or `captions/words.json` (for chapters), the target viewer, and the main keyword. Use web search (if available) to check what the target audience actually searches.
+Input: `script.txt` or `captions/words.json` (for chapters), the target viewer, and the main keyword. You can bootstrap `seo.md` + `tags.json` offline with:
+`python skills/yt-seo/scripts/seo_pack.py --title "Topic" --script script.txt --out-dir ready_to_upload/`
 
 ## Deliver `seo.md` containing
 1. **5 title options** (<= 60 chars so nothing truncates). Mix: curiosity, benefit, number/specific, and one plain keyword-first. Put the main keyword near the start. No clickbait the video can't deliver. Recommend one.
