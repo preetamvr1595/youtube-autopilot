@@ -37,6 +37,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("target", help="ready_to_upload/ directory or video.mp4")
     ap.add_argument("--format", choices=["shorts", "long"], default="shorts")
+    ap.add_argument("--report-json", help="optional path to save structured QA report JSON")
     a = ap.parse_args()
 
     t = Path(a.target)
@@ -62,6 +63,7 @@ def main():
     print(f"{'✓' if aud else '✗'} Audio stream: {'present' if aud else 'MISSING'}")
     ok &= bool(v and aud and dur > 0)
 
+    lufs = None
     if aud:
         lufs = _lufs(vid)
         if lufs is not None:
@@ -70,6 +72,18 @@ def main():
     blacks = _black_frames(vid)
     print(f"{'✓' if blacks == 0 else '!'} Black segments (>=0.5s): {blacks}")
 
+    report = {
+        "video": str(vid),
+        "format": a.format,
+        "resolution": f"{dims[0]}x{dims[1]}",
+        "expected_resolution": f"{exp[0]}x{exp[1]}",
+        "resolution_ok": dim_ok,
+        "duration_sec": round(dur, 2),
+        "has_audio": bool(aud),
+        "lufs": round(lufs, 2) if lufs is not None else None,
+        "black_segments": blacks,
+        "passed": ok,
+    }
     if t.is_dir():
         srt = t / "captions.srt"
         srt_ok = srt.exists() and srt.stat().st_size > 0
@@ -77,6 +91,13 @@ def main():
         thumbs = sorted(t.glob("thumb_*.jpg"))
         bad_t = [p.name for p in thumbs if p.stat().st_size >= 2_000_000]
         print(f"{'✓' if thumbs and not bad_t else '!'} Thumbnails: {len(thumbs)} found" + (f" (over 2MB: {bad_t})" if bad_t else ""))
+        report["captions_srt_ok"] = srt_ok
+        report["thumbnails_count"] = len(thumbs)
+        report["oversized_thumbnails"] = bad_t
+
+    if a.report_json:
+        Path(a.report_json).write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print(f"Saved QA report -> {a.report_json}")
 
     sys.exit(0 if ok else 1)
 
