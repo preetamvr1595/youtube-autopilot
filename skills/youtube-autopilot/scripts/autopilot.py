@@ -12,7 +12,7 @@ from pathlib import Path
 SK = Path(__file__).resolve().parents[2]
 ROOT = SK.parent
 PY = sys.executable
-STAGES = ("voice", "edit", "captions", "thumbs", "qa")
+STAGES = ("voice", "edit", "captions", "thumbs", "seo", "qa")
 
 
 def _skill_dir(name):
@@ -90,28 +90,40 @@ def build(a):
             cfg["stages_done"] = [s for s in STAGES if s in done]
             cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
 
-    if start_idx <= 0:
+    def should_run(idx, stage):
+        if start_idx > idx:
+            return False
+        if a.resume and stage in done:
+            print(f"↷ Skipping '{stage}' (already done)")
+            return False
+        return True
+
+    if should_run(0, "voice"):
         cmd = [PY, _skill_dir("yt-voiceover") / "scripts/tts.py", p / "script.txt", voice,
                "--engine", cfg.get("voice_engine", "auto"), "--lang", cfg["lang"]]
         if cfg.get("voice"): cmd += ["--voice", cfg["voice"]]
         sh(*cmd); mark("voice")
 
-    if start_idx <= 1:
+    if should_run(1, "edit"):
         visuals = [f for f in assets_dir.iterdir() if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".mp4", ".mov", ".mkv", ".webm"}] if assets_dir.exists() else []
         if not visuals and (os.environ.get("PEXELS_API_KEY") or os.environ.get("PIXABAY_API_KEY")) and (p / "shots.json").exists():
-            sh(PY, _skill_dir("yt-stock-media") / "scripts/stock.py", "--shots", p / "shots.json", "--out-dir", assets_dir, "--format", cfg["format"])
+            sh(PY, _skill_dir("yt-stock-media") / "scripts/stock.py", "--shots", p / "shots.json", "--out-dir", assets_dir, "--format", cfg["format"], "--fallback-cards")
         music = next((f for f in sorted(assets_dir.iterdir()) if f.suffix.lower() in {".mp3", ".wav", ".m4a"}), None) if assets_dir.exists() else None
         asm_cmd = [PY, _skill_dir("yt-edit") / "scripts/assemble.py", voice, out / "raw.mp4",
                    "--assets", assets_dir, "--script", p / "script.txt", "--format", cfg["format"]]
         if (p / "shots.json").exists() and visuals:
             asm_cmd += ["--shots", p / "shots.json"]
+        if (p / "edl.json").exists():
+            asm_cmd += ["--edl", p / "edl.json"]
+        if a.sfx:
+            asm_cmd += ["--sfx"]
         if music:
             asm_cmd += ["--music", music]
         elif cfg.get("ambient", True):
             asm_cmd += ["--ambient"]
         sh(*asm_cmd); mark("edit")
 
-    if start_idx <= 2:
+    if should_run(2, "captions"):
         sh(PY, _skill_dir("yt-captions") / "scripts/captions.py", voice, "--out-dir", out / "captions", "--format", cfg["format"],
            "--style", cfg["caption_style"], "--lang", cfg["lang"], *(["--font", cfg["font"]] if cfg.get("font") else []))
         sh(PY, _skill_dir("yt-captions") / "scripts/burn.py", out / "raw.mp4", out / "captions/captions.ass", out / "final.mp4",
@@ -119,17 +131,25 @@ def build(a):
         shutil.copy(out / "final.mp4", ready / "video.mp4"); shutil.copy(out / "captions/captions.srt", ready / "captions.srt")
         mark("captions")
 
-    if start_idx <= 3:
+    if should_run(3, "thumbs"):
         bg_imgs = sorted(f for f in assets_dir.iterdir() if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}) if assets_dir.exists() else []
         sh(PY, _skill_dir("yt-thumbnail") / "scripts/thumbnail.py", "--title", cfg["title"], "--accent", cfg["accent"], "--out-dir", out / "thumbnails",
            *(["--image", str(bg_imgs[0])] if bg_imgs else []))
         for t in (out / "thumbnails").glob("*.jpg"): shutil.copy(t, ready / t.name)
         mark("thumbs")
 
-    if start_idx <= 4:
-        sh(PY, _skill_dir("yt-qa") / "scripts/qa.py", ready, "--format", cfg["format"]); mark("qa")
+    if should_run(4, "seo"):
+        seo_script = _skill_dir("yt-seo") / "scripts/seo_pack.py"
+        if seo_script.exists():
+            sh(PY, seo_script, "--title", cfg["title"], "--script", p / "script.txt",
+               "--format", cfg["format"], "--lang", cfg["lang"], "--out-dir", ready)
+        mark("seo")
 
-    print(f"\n✓ Done. Review {ready}/ — ask Claude for the SEO pack (title, description, tags, chapters), then upload.")
+    if should_run(5, "qa"):
+        sh(PY, _skill_dir("yt-qa") / "scripts/qa.py", ready, "--format", cfg["format"], "--report-json", out / "qa_report.json")
+        mark("qa")
+
+    print(f"\n✓ Done. Review {ready}/ — or run `autopilot.py studio` to preview video, thumbnails & SEO in your browser.")
 
 
 def polish(a):
@@ -138,7 +158,7 @@ def polish(a):
     sh(PY, _skill_dir("yt-edit") / "scripts/silence_cut.py", src, cut)
     cur = cut
     if a.format == "shorts":
-        cur = out / "02_vertical.mp4"; sh(PY, _skill_dir("yt-edit") / "scripts/reframe.py", cut, cur, "--mode", a.reframe)
+        cur = out / "02_vertical.mp4"; sh(PY, _skill_dir("yt-edit") / "scripts/reframe.py", cut, cur, "--mode", a.reframe, "--normalize")
     sh(PY, _skill_dir("yt-captions") / "scripts/captions.py", cut, "--out-dir", out / "captions", "--format", a.format,
        "--style", a.style, "--lang", a.lang)
     fonts = _fonts_dir()
@@ -154,10 +174,15 @@ def main():
     sub.add_parser("doctor").set_defaults(fn=doctor)
     n = sub.add_parser("new"); n.add_argument("name"); n.add_argument("--format", choices=["shorts", "long"], default="shorts")
     n.add_argument("--lang", default="en"); n.add_argument("--style", choices=["pop", "pill", "karaoke", "classic"]); n.set_defaults(fn=new)
-    b = sub.add_parser("build"); b.add_argument("project"); b.add_argument("--from", dest="from_stage", choices=STAGES); b.set_defaults(fn=build)
+    b = sub.add_parser("build"); b.add_argument("project"); b.add_argument("--from", dest="from_stage", choices=STAGES)
+    b.add_argument("--resume", action="store_true", help="skip stages already completed in project.json")
+    b.add_argument("--sfx", action="store_true", help="overlay offline synthesized transition SFX cues"); b.set_defaults(fn=build)
     s = sub.add_parser("polish"); s.add_argument("video"); s.add_argument("--out-dir", default="polished")
     s.add_argument("--format", choices=["shorts", "long"], default="shorts"); s.add_argument("--style", default="pop")
-    s.add_argument("--lang", default="auto"); s.add_argument("--reframe", choices=["blur", "crop"], default="blur"); s.set_defaults(fn=polish)
+    s.add_argument("--lang", default="auto"); s.add_argument("--reframe", choices=["blur", "crop", "auto"], default="blur"); s.set_defaults(fn=polish)
+    st = sub.add_parser("studio", help="launch local Web Studio UI to preview built projects")
+    st.add_argument("--root", default="."); st.add_argument("--port", type=int, default=8765); st.add_argument("--no-browser", action="store_true")
+    st.set_defaults(fn=lambda args: sh(PY, _skill_dir("youtube-autopilot") / "scripts/studio.py", "--root", args.root, "--port", str(args.port), *(["--no-browser"] if args.no_browser else [])))
     a = ap.parse_args(); a.fn(a)
 
 
