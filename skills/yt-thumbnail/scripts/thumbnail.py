@@ -119,6 +119,23 @@ def save(img, path):
             break
 
 
+def build_compare_grid(variant_paths, out_path, fpath=None):
+    """Compose a 2x2 1280x720 A/B/C/D comparison sheet for all generated thumbnail variants."""
+    sheet = Image.new("RGB", (W, H), (14, 17, 24))
+    draw = ImageDraw.Draw(sheet)
+    tw, th = W // 2, H // 2
+    badge_font = font(fpath, 36)
+    labels = ["A", "B", "C", "D"]
+    for idx, p in enumerate(variant_paths[:4]):
+        tile = ImageOps.fit(Image.open(p).convert("RGB"), (tw - 8, th - 8), Image.LANCZOS)
+        x = (idx % 2) * tw + 4
+        y = (idx // 2) * th + 4
+        sheet.paste(tile, (x, y))
+        draw.rounded_rectangle((x + 12, y + 12, x + 64, y + 60), radius=10, fill=(255, 230, 0))
+        draw.text((x + 25, y + 16), labels[idx], font=badge_font, fill=(15, 15, 15))
+    save(sheet, out_path)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--title", required=True, help="3-5 big words works best")
@@ -160,7 +177,13 @@ def main():
     bg = bg.convert("RGBA"); bg.alpha_composite(block, (30, 40)); bg = bg.convert("RGB")
     draw_text(bg, a.title, fpath, "left", (60, 50, block.width - 60, 280), [(15, 15, 15)], stroke=0, shadow=False)
     save(bg, f"{a.out_dir}/thumb_4_block.jpg")
-    print(f"4 variants saved in {a.out_dir}/ (font: {fpath or 'Pillow default'})")
+    grid_path = f"{a.out_dir}/thumbs_compare_grid.jpg"
+    build_compare_grid(
+        [f"{a.out_dir}/thumb_1_bold.jpg", f"{a.out_dir}/thumb_2_band.jpg",
+         f"{a.out_dir}/thumb_3_urgent.jpg", f"{a.out_dir}/thumb_4_block.jpg"],
+        grid_path, fpath,
+    )
+    print(f"4 variants + A/B/C/D grid saved in {a.out_dir}/ (font: {fpath or 'Pillow default'})")
 
 
 if __name__ == "__main__":
