@@ -9,6 +9,7 @@ Adds alternating Ken Burns motion, smooth xfade transitions, color vignette, and
 import argparse, json, os, tempfile
 from pathlib import Path
 from _ff import run, duration
+from sfx import mix_sfx
 from slides import render_slides, split_beats
 
 IMG = {".jpg", ".jpeg", ".png", ".webp"}
@@ -102,6 +103,8 @@ def main():
     ap.add_argument("--assets"); ap.add_argument("--shots"); ap.add_argument("--script")
     ap.add_argument("--music", help="optional background music track (auto-ducked)")
     ap.add_argument("--ambient", action="store_true", help="add soft synthesized ambient pad if no --music")
+    ap.add_argument("--edl", help="optional edl.json pattern-interrupt timeline")
+    ap.add_argument("--sfx", action="store_true", help="overlay synthesized CC0 transition SFX at scene cuts / EDL beats")
     ap.add_argument("--format", choices=["shorts", "long"], default="shorts")
     ap.add_argument("--fps", type=int, default=30)
     a = ap.parse_args()
@@ -135,7 +138,22 @@ def main():
             scene_files.append(o)
 
         joined = join_scenes(scene_files, durs, tmp, fade=fade)
-        mix_audio(joined, a.audio, total, a.out, music_path=a.music, ambient=a.ambient)
+        audio_in = a.audio
+        if a.sfx:
+            edl_file = Path(tmp) / "auto_edl.json"
+            if a.edl and Path(a.edl).exists():
+                edl_data = json.loads(Path(a.edl).read_text(encoding="utf-8"))
+            else:
+                t_pos = 0.0
+                edl_data = []
+                for idx, d in enumerate(durs[:-1]):
+                    t_pos += d
+                    edl_data.append({"time": round(t_pos, 3), "action": "cut" if idx % 2 == 0 else "pop"})
+            edl_file.write_text(json.dumps(edl_data), encoding="utf-8")
+            sfx_voice = Path(tmp) / "voice_sfx.wav"
+            mix_sfx(a.audio, edl_file, sfx_voice, vol=0.22)
+            audio_in = str(sfx_voice)
+        mix_audio(joined, audio_in, total, a.out, music_path=a.music, ambient=a.ambient)
     print(f"Saved {a.out} ({len(shots)} scenes, {total:.1f}s)")
 
 
