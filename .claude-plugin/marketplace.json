@@ -5,7 +5,7 @@
     {
       "name": "youtube-autopilot",
       "source": "./",
-      "description": "Full YouTube production pipeline for Claude: script, voice, captions, editing, thumbnails, SEO, Shorts, upload."
+      "description": "21-skill end-to-end YouTube production & growth pipeline for Claude: Web Studio UI, offline CC0 SFX, research, hooks, script, free AI voiceover (70+ languages), Whisper captions, FFmpeg editing, 2x2 A/B thumbnails, SEO, Shorts clipper, QA, localization, analytics, and upload."
     }
   ]
 }
