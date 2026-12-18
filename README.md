@@ -3,6 +3,7 @@
 
 # 🎬 YouTube Autopilot
 
+
 **21-Skill End-to-End YouTube Production & Growth Plugin for Claude Code and Cowork.**
 
 **Research → Hooks → Script → AI Voice → Whisper Captions → FFmpeg Edit → Thumbnails → QA → Upload → Analytics.**
