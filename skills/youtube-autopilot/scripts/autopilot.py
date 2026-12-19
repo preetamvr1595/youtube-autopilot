@@ -12,7 +12,7 @@ from pathlib import Path
 SK = Path(__file__).resolve().parents[2]
 ROOT = SK.parent
 PY = sys.executable
-STAGES = ("voice", "edit", "captions", "thumbs", "seo", "qa")
+STAGES = ("voice", "edit", "captions", "thumbs", "seo", "community", "compliance", "qa")
 
 
 def _skill_dir(name):
@@ -57,7 +57,7 @@ def new(a):
     (p / "script.txt").write_text("Paste your narration here. Plain text only, no stage directions.\n", encoding="utf-8")
     cfg = {"title": p.name.replace("-", " ").replace("_", " ").upper(), "format": a.format,
            "lang": a.lang, "caption_style": a.style or ("pop" if a.format == "shorts" else "classic"), "voice_engine": "auto",
-           "voice": None, "accent": "FFE600", "ambient": True, "stages_done": []}
+           "voice": None, "accent": "FFE600", "ambient": not bool(a.mood), "music_mood": a.mood, "stages_done": []}
     bfile = next((b for b in (p / "brand.json", p.parent / "brand.json") if b.exists()), None)
     if bfile:
         brand = json.loads(bfile.read_text(encoding="utf-8"))
@@ -109,6 +109,13 @@ def build(a):
         if not visuals and (os.environ.get("PEXELS_API_KEY") or os.environ.get("PIXABAY_API_KEY")) and (p / "shots.json").exists():
             sh(PY, _skill_dir("yt-stock-media") / "scripts/stock.py", "--shots", p / "shots.json", "--out-dir", assets_dir, "--format", cfg["format"], "--fallback-cards")
         music = next((f for f in sorted(assets_dir.iterdir()) if f.suffix.lower() in {".mp3", ".wav", ".m4a"}), None) if assets_dir.exists() else None
+        mood = a.mood or cfg.get("music_mood")
+        if not music and mood:
+            comp = _skill_dir("yt-music-sfx") / "scripts/compose_music.py"
+            if comp.exists():
+                m_out = assets_dir / f"music_{mood}.wav"
+                sh(PY, comp, "--mood", mood, "--dur", "45", "--out", m_out)
+                music = m_out
         asm_cmd = [PY, _skill_dir("yt-edit") / "scripts/assemble.py", voice, out / "raw.mp4",
                    "--assets", assets_dir, "--script", p / "script.txt", "--format", cfg["format"]]
         if (p / "shots.json").exists() and visuals:
@@ -128,7 +135,23 @@ def build(a):
            "--style", cfg["caption_style"], "--lang", cfg["lang"], *(["--font", cfg["font"]] if cfg.get("font") else []))
         sh(PY, _skill_dir("yt-captions") / "scripts/burn.py", out / "raw.mp4", out / "captions/captions.ass", out / "final.mp4",
            *(["--fonts-dir", fonts] if fonts else []))
+        if a.progress_bar or a.waveform or a.cta:
+            ov = _skill_dir("yt-edit") / "scripts/motion_overlay.py"
+            if ov.exists():
+                ov_out = out / "final_overlay.mp4"
+                ov_cmd = [PY, ov, out / "final.mp4", ov_out, "--color", cfg.get("accent", "FFE600")]
+                if a.progress_bar: ov_cmd.append("--progress-bar")
+                if a.waveform: ov_cmd.append("--waveform")
+                if a.cta: ov_cmd += ["--cta", a.cta]
+                sh(*ov_cmd)
+                shutil.move(str(ov_out), str(out / "final.mp4"))
         shutil.copy(out / "final.mp4", ready / "video.mp4"); shutil.copy(out / "captions/captions.srt", ready / "captions.srt")
+        rc_script = _skill_dir("yt-retention") / "scripts/retention_chart.py"
+        if rc_script.exists() and (out / "captions/words.json").exists():
+            sh(PY, rc_script, out / "captions/words.json", "--out", out / "pacing_chart.png")
+        sb_script = _skill_dir("yt-edl") / "scripts/storyboard.py"
+        if sb_script.exists():
+            sh(PY, sb_script, p, "--out-dir", out)
         mark("captions")
 
     if should_run(3, "thumbs"):
@@ -145,7 +168,21 @@ def build(a):
                "--format", cfg["format"], "--lang", cfg["lang"], "--out-dir", ready)
         mark("seo")
 
-    if should_run(5, "qa"):
+    if should_run(5, "community"):
+        cm_script = _skill_dir("yt-community") / "scripts/community.py"
+        if cm_script.exists():
+            sh(PY, cm_script, "--title", cfg["title"], "--script", p / "script.txt",
+               "--lang", cfg["lang"], "--out-dir", ready)
+        mark("community")
+
+    if should_run(6, "compliance"):
+        cp_script = _skill_dir("yt-compliance") / "scripts/compliance.py"
+        if cp_script.exists():
+            sh(PY, cp_script, p, "--format", cfg["format"],
+               "--out", out / "compliance_report.json", "--md-out", ready / "compliance_report.md")
+        mark("compliance")
+
+    if should_run(7, "qa"):
         sh(PY, _skill_dir("yt-qa") / "scripts/qa.py", ready, "--format", cfg["format"], "--report-json", out / "qa_report.json")
         mark("qa")
 
@@ -173,16 +210,25 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor").set_defaults(fn=doctor)
     n = sub.add_parser("new"); n.add_argument("name"); n.add_argument("--format", choices=["shorts", "long"], default="shorts")
-    n.add_argument("--lang", default="en"); n.add_argument("--style", choices=["pop", "pill", "karaoke", "classic"]); n.set_defaults(fn=new)
+    n.add_argument("--lang", default="en"); n.add_argument("--style", choices=["pop", "pill", "karaoke", "classic"])
+    n.add_argument("--mood", choices=["lofi", "cinematic", "corporate", "energetic", "ambient", "indian_drone"]); n.set_defaults(fn=new)
     b = sub.add_parser("build"); b.add_argument("project"); b.add_argument("--from", dest="from_stage", choices=STAGES)
     b.add_argument("--resume", action="store_true", help="skip stages already completed in project.json")
-    b.add_argument("--sfx", action="store_true", help="overlay offline synthesized transition SFX cues"); b.set_defaults(fn=build)
+    b.add_argument("--sfx", action="store_true", help="overlay offline synthesized transition SFX cues")
+    b.add_argument("--mood", choices=["lofi", "cinematic", "corporate", "energetic", "ambient", "indian_drone"], help="compose offline CC0 background music")
+    b.add_argument("--progress-bar", action="store_true", help="overlay animated top retention progress bar")
+    b.add_argument("--waveform", action="store_true", help="overlay bottom audio waveform visualizer")
+    b.add_argument("--cta", default="", help="final 3s CTA badge text"); b.set_defaults(fn=build)
     s = sub.add_parser("polish"); s.add_argument("video"); s.add_argument("--out-dir", default="polished")
     s.add_argument("--format", choices=["shorts", "long"], default="shorts"); s.add_argument("--style", default="pop")
     s.add_argument("--lang", default="auto"); s.add_argument("--reframe", choices=["blur", "crop", "auto"], default="blur"); s.set_defaults(fn=polish)
-    st = sub.add_parser("studio", help="launch local Web Studio UI to preview built projects")
+    st = sub.add_parser("studio", help="launch local Web Studio v2 UI to preview & create projects")
     st.add_argument("--root", default="."); st.add_argument("--port", type=int, default=8765); st.add_argument("--no-browser", action="store_true")
     st.set_defaults(fn=lambda args: sh(PY, _skill_dir("youtube-autopilot") / "scripts/studio.py", "--root", args.root, "--port", str(args.port), *(["--no-browser"] if args.no_browser else [])))
+    bt = sub.add_parser("batch", help="batch-build multiple videos from a topics.csv or topics.json manifest")
+    bt.add_argument("manifest"); bt.add_argument("--out-root", default="batch_projects")
+    bt.add_argument("--dry-run", action="store_true"); bt.add_argument("--sfx", action="store_true")
+    bt.set_defaults(fn=lambda args: sh(PY, _skill_dir("youtube-autopilot") / "scripts/batch.py", args.manifest, "--out-root", args.out_root, *(["--dry-run"] if args.dry_run else []), *(["--sfx"] if args.sfx else [])))
     a = ap.parse_args(); a.fn(a)
 
 
