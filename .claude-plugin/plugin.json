@@ -1,7 +1,7 @@
 {
   "name": "youtube-autopilot",
-  "version": "0.3.0",
-  "description": "21-skill end-to-end YouTube production & growth plugin for Claude: Web Studio UI, offline CC0 SFX, resumable builds, research, hooks, scripts, free AI voiceover, Whisper captions, FFmpeg editing, EDL, 2x2 A/B thumbnails, QA, Shorts clipping, batch localization, retention/analytics, and YouTube dry-run upload.",
+  "version": "0.4.0",
+  "description": "24-skill end-to-end YouTube production & growth plugin for Claude: interactive Web Studio v2, CC0 mood music composer (incl. indian_drone), offline SFX, compliance scanner, retention pacing X-ray, storyboard sheet, 2-host dialogue TTS, viral motion overlays, saliency reframing, batch CSV channel factory, community polls, Whisper captions, A/B thumbnails, QA, localization, analytics & dry-run upload.",
   "author": { "name": "Preetham V R" },
   "homepage": "https://github.com/preetamvr1595/youtube-autopilot",
   "repository": "https://github.com/preetamvr1595/youtube-autopilot",

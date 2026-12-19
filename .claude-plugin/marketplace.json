@@ -5,7 +5,7 @@
     {
       "name": "youtube-autopilot",
       "source": "./",
-      "description": "21-skill end-to-end YouTube production & growth pipeline for Claude: Web Studio UI, offline CC0 SFX, research, hooks, script, free AI voiceover (70+ languages), Whisper captions, FFmpeg editing, 2x2 A/B thumbnails, SEO, Shorts clipper, QA, localization, analytics, and upload."
+      "description": "24-skill end-to-end YouTube production & growth pipeline for Claude: interactive Web Studio v2, CC0 mood music composer (lofi/cinematic/indian_drone), offline SFX, compliance scanner, retention pacing chart, storyboard, 2-host dialogue TTS, viral motion overlays, saliency reframing, batch CSV channel factory, community polls, Whisper captions, 2x2 A/B thumbnails, QA, localization & upload."
     }
   ]
 }

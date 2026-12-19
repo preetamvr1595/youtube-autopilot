@@ -2,6 +2,24 @@
 
 All notable changes to **YouTube Autopilot** are documented in this file.
 
+## [v0.4.0] - 2026-12-19
+### Added
+- **3 New Original Skills (21 → 24 total):**
+  - `yt-compliance` (`compliance.py`): offline monetization, licence attribution, AI-disclosure, risky-claim, Shorts length & originality score scanner.
+  - `yt-music-sfx` (`compose_music.py`): 100% offline CC0 procedural music composer across 6 moods (`lofi`, `cinematic`, `corporate`, `energetic`, `ambient`, and `indian_drone` warm tanpura-inspired drone for Hindi/Kannada/Indian storytelling).
+  - `yt-community` (`community.py`): Community tab polls, teaser posts, pinned comment options & bilingual reply templates.
+- **Viral Motion Overlays (`skills/yt-edit/scripts/motion_overlay.py`):** Pure FFmpeg/Pillow animated top progress bar, live bottom audio waveform visualizer, opening lower-third badge, and final 3s CTA pill.
+- **NotebookLM-Style 2-Host Dialogue TTS (`skills/yt-voiceover/scripts/dialogue_tts.py`):** Parses `HOST:` / `GUEST:` scripts into multi-voice audio + `dialogue_segments.json`.
+- **Saliency-Aware Subject Reframing (`skills/yt-edit/scripts/smart_reframe.py`):** Edge-energy contrast saliency center tracking (with optional OpenCV Haar face cascade boost) + crop preview PNG.
+- **Retention & Pacing X-Ray Chart (`skills/yt-retention/scripts/retention_chart.py`):** Renders 1280×540 dark-mode `pacing_chart.png` highlighting WPM pace bands, dead-air risks, and EDL pattern interrupts.
+- **Visual Storyboard Sheet (`skills/yt-edl/scripts/storyboard.py`):** Outputs filmstrip contact sheet `storyboard.png` + `storyboard.html`.
+- **Batch Faceless Channel Factory (`skills/youtube-autopilot/scripts/batch.py`):** Scaffolds & builds an entire week of Shorts from `topics.csv`/`topics.json` with mood-matched CC0 music.
+- **Interactive Web Studio v2 (`skills/youtube-autopilot/scripts/studio.py`):** Adds `POST /api/new` browser scaffolding, `GET /api/projects`, one-click `/download/<idx>` ZIP export, plus chart/storyboard/compliance/community views.
+- **Automated Release Workflow (`.github/workflows/release.yml`):** Tests, builds `dist/youtube-autopilot.zip`, and attaches it automatically to GitHub Releases on every `v*` tag push.
+- **Creator Recipes (`docs/RECIPES.md`) & Favicon (`docs/favicon.svg`)** + full integration suite (`tests/test_v04_features.py`).
+### Fixed
+- Removed accidental stray text typo in `skills/yt-thumbnail/scripts/thumbnail.py`.
+
 ## [v0.3.0] - 2026-12-17
 ### Added
 - **Local Web Studio UI (`studio.py` / `autopilot.py studio`):** Zero-dependency browser dashboard to inspect projects, stages, script, captions, QA JSON, 2x2 thumbnail comparison grid, and play `video.mp4`.

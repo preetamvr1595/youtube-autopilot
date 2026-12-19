@@ -15,7 +15,7 @@ Run `autopilot.py doctor` inside this skill's `scripts/` folder (in a cloned rep
 2. **Starting point**: only an idea / a finished script / their own footage?
 3. **Language + voice**: default English with the free voice; offer Hindi, Kannada, Marathi, Tamil, Telugu, Bengali, Spanish, etc. (see `yt-voiceover`).
 
-## Pipeline - 21 skills across the full creator lifecycle
+## Pipeline - 24 skills across the full creator lifecycle
 | Phase | Skill | Output |
 |---|---|---|
 | Strategy & Planning | `yt-research` | `research.json` (YouTube Autocomplete keywords + scored angles) |
@@ -24,20 +24,23 @@ Run `autopilot.py doctor` inside this skill's `scripts/` folder (in a cloned rep
 | Strategy & Planning | `yt-packaging` | `packaging.json` (title + thumbnail non-overlap & legibility lint) |
 | Strategy & Planning | `yt-brand` | `brand.json` (channel colors, font, style, voice defaults) |
 | Strategy & Planning | `yt-calendar` | `calendar.json` (batch schedule slots & UTC timestamps) |
-| Production & Editing | `yt-voiceover` | `voice.mp3` (`edge-tts`, offline `kokoro`, OS speech, `piper`, ElevenLabs) |
-| Production & Editing | `yt-stock-media` | `assets/*`, `licences.json` (Pexels, Pixabay, Wikimedia Commons) |
-| Production & Editing | `yt-edl` | `edl.json` (pattern-interrupt edit decision list every 3–5s) |
+| Production & Editing | `yt-voiceover` | `voice.mp3` (`edge-tts`, offline `kokoro`, OS speech, `piper`, ElevenLabs) + 2-host `dialogue_tts.py` |
+| Production & Editing | `yt-music-sfx` | Offline CC0 mood music (`lofi`, `cinematic`, `corporate`, `energetic`, `ambient`, `indian_drone`) + `licences.json` |
+| Production & Editing | `yt-stock-media` | `assets/*`, `licences.json` (Pexels, Pixabay, Wikimedia Commons + offline cards) |
+| Production & Editing | `yt-edl` | `edl.json` (pattern interrupts) + `storyboard.png` / `storyboard.html` contact sheet |
 | Production & Editing | `faceless-shorts` / `stickman` | optional visual scene generator if installed |
-| Production & Editing | `yt-edit` | `raw.mp4` (`silence_cut`, `reframe`, `assemble`, `slides`, `mix_music`) |
-| Production & Editing | `yt-captions` | `words.json`, `.srt`, `.ass`, `final.mp4` (`pill`, `pop`, `karaoke`, `classic`) |
-| Production & Editing | `yt-thumbnail` | 4 A/B JPGs (`1280x720 < 2 MB`) |
-| QA & Distribution | `yt-qa` | pre-upload LUFS, black-frame, resolution & SRT check |
-| QA & Distribution | `yt-seo` | `seo.md`, validated `chapters` |
+| Production & Editing | `yt-edit` | `raw.mp4` (`silence_cut`, `reframe`, `smart_reframe`, `assemble`, `slides`, `sfx`, `motion_overlay`) |
+| Production & Editing | `yt-captions` | `words.json`, `.srt`, `.ass`, `final.mp4` (`pill`, `pop`, `karaoke`, `classic` + `--keywords`) |
+| Production & Editing | `yt-thumbnail` | 4 A/B JPGs (`1280x720 < 2 MB`) + 2x2 `thumbs_compare_grid.jpg` |
+| QA & Distribution | `yt-compliance` | `compliance_report.json` / `.md` (licences, AI disclosure, claim risks, originality score) |
+| QA & Distribution | `yt-qa` | pre-upload LUFS, black-frame, resolution, SRT check + `qa_report.json` |
+| QA & Distribution | `yt-seo` | `seo.md`, `tags.json` (`seo_pack.py`), validated `chapters` |
+| QA & Distribution | `yt-community` | `community_pack.md` / `.json` (polls, teaser posts, pinned comments, reply templates) |
 | QA & Distribution | `yt-shorts-clipper` | `short_*.mp4` from long videos/podcasts |
-| QA & Distribution | `yt-localize` | localized sibling projects (`hi`, `kn`, `mr`, `ta`, `te`, `es`...) |
-| QA & Distribution | `yt-repurpose` | `posts.md`, `safezone_preview.png` (Reels, LinkedIn, X) |
-| QA & Distribution | `yt-upload` | YouTube Data API upload & scheduling |
-| Post-Publish Growth | `yt-retention` | `retention_report.json` (drop-offs & WPM audit) |
+| QA & Distribution | `yt-localize` | batch localized sibling projects (`--langs hi,kn,mr,ta,te,es...`) |
+| QA & Distribution | `yt-repurpose` | `posts.md`, `safezone_preview.png`, optional `square_1080x1080.mp4` |
+| QA & Distribution | `yt-upload` | YouTube Data API upload, `--dry-run`, `--extra-captions` & scheduling |
+| Post-Publish Growth | `yt-retention` | `retention_report.json` + visual `pacing_chart.png` X-ray |
 | Post-Publish Growth | `yt-analytics` | `analytics_summary.json` (CTR & winner analysis) |
 
 ## Fast paths
