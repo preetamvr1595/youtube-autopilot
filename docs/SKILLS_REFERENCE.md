@@ -1,8 +1,55 @@
-# YouTube Autopilot — 21-Skill CLI & Plugin Reference
+# YouTube Autopilot — 24-Skill CLI & Plugin Reference
 
-YouTube Autopilot ships **21 modular skills** (`SKILL.md` guides + executable Python/FFmpeg scripts) that work inside Claude Code, Claude Cowork, Google Colab, or directly from your terminal.
+YouTube Autopilot ships **24 modular skills** (`SKILL.md` guides + executable Python/FFmpeg scripts) that work inside Claude Code, Claude Cowork, Google Colab, or directly from your terminal.
 
-> Interactive project page: [https://preetamvr1595.github.io/youtube-autopilot/](https://preetamvr1595.github.io/youtube-autopilot/)
+> Interactive project page: [https://preetamvr1595.github.io/youtube-autopilot/](https://preetamvr1595.github.io/youtube-autopilot/) • Recipes: [RECIPES.md](RECIPES.md)
+
+---
+
+## New in v0.4.0 (Skills #22–#24 & Studio Modules)
+
+### 22. `yt-compliance`
+Audits licences (`assets/licences.json`), AI-disclosure flags, risky monetization/policy claims, Shorts length limits, and reused-content originality before upload.
+
+```bash
+python skills/yt-compliance/scripts/compliance.py my-short --format shorts --out out/compliance_report.json --md-out ready_to_upload/compliance_report.md
+```
+
+### 23. `yt-music-sfx`
+Composes 100% offline, copyright-free (CC0) procedural background music across 6 moods (`lofi`, `cinematic`, `corporate`, `energetic`, `ambient`, `indian_drone`) and auto-logs attribution into `assets/licences.json`.
+
+```bash
+python skills/yt-music-sfx/scripts/compose_music.py --list-moods
+python skills/yt-music-sfx/scripts/compose_music.py --mood indian_drone --dur 45 --out assets/music_drone.wav
+```
+
+### 24. `yt-community`
+Generates YouTube Community tab 4-option polls, teaser posts, pinned comment hooks, and viewer reply templates (`en` & `hi`).
+
+```bash
+python skills/yt-community/scripts/community.py --title "3 AI Habits" --script script.txt --out-dir ready_to_upload/
+```
+
+### Additional v0.4.0 Standalone Power Scripts
+```bash
+# Viral motion overlays (progress bar, waveform, lower-third, CTA pill)
+python skills/yt-edit/scripts/motion_overlay.py in.mp4 out.mp4 --progress-bar --waveform --lower-third "TIP #1" --cta "SUBSCRIBE"
+
+# Saliency-aware 16:9 -> 9:16 subject reframing (+ optional OpenCV face cascade)
+python skills/yt-edit/scripts/smart_reframe.py wide.mp4 short.mp4 --normalize --preview check_crop.png
+
+# NotebookLM-style 2-host dialogue TTS
+python skills/yt-voiceover/scripts/dialogue_tts.py dialogue.txt out/podcast.mp3 --lang en --pause 0.28
+
+# Retention & pacing X-ray chart PNG
+python skills/yt-retention/scripts/retention_chart.py words.json --edl edl.json --out out/pacing_chart.png
+
+# Visual storyboard filmstrip PNG + HTML
+python skills/yt-edl/scripts/storyboard.py my-short --out-dir my-short/out
+
+# Batch faceless channel factory from CSV/JSON
+python scripts/autopilot.py batch topics.csv --out-root weekly_shorts --sfx
+```
 
 ---
 
