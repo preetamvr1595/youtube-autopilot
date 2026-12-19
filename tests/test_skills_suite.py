@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify all 21 skills: SKILL.md presence, --help CLI checks, and offline functional tests."""
+"""Verify all 24 skills: SKILL.md presence, --help CLI checks, and offline functional tests."""
 import csv
 import json
 import py_compile
@@ -14,9 +14,10 @@ SKILLS = ROOT / "skills"
 
 EXPECTED_SKILLS = [
     "youtube-autopilot", "yt-analytics", "yt-brand", "yt-calendar", "yt-captions",
-    "yt-edit", "yt-edl", "yt-hooks", "yt-localize", "yt-packaging", "yt-qa",
-    "yt-repurpose", "yt-research", "yt-retention", "yt-script", "yt-seo",
-    "yt-shorts-clipper", "yt-stock-media", "yt-thumbnail", "yt-upload", "yt-voiceover",
+    "yt-community", "yt-compliance", "yt-edit", "yt-edl", "yt-hooks", "yt-localize",
+    "yt-music-sfx", "yt-packaging", "yt-qa", "yt-repurpose", "yt-research",
+    "yt-retention", "yt-script", "yt-seo", "yt-shorts-clipper", "yt-stock-media",
+    "yt-thumbnail", "yt-upload", "yt-voiceover",
 ]
 
 
@@ -30,12 +31,12 @@ def run(cmd, cwd):
 
 
 def main():
-    # 1. Check all 21 skill folders and SKILL.md files exist, and all .py compile
+    # 1. Check all 24 skill folders and SKILL.md files exist, and all .py compile
     for sk in EXPECTED_SKILLS:
         assert (SKILLS / sk / "SKILL.md").exists(), f"Missing SKILL.md for {sk}"
     for py in SKILLS.rglob("*.py"):
         py_compile.compile(str(py), doraise=True)
-    print(f"PASS 21 skills verified & compiled")
+    print(f"PASS {len(EXPECTED_SKILLS)} skills verified & compiled")
 
     # 2. Check --help on every standalone CLI script
     cli_scripts = [p for p in SKILLS.rglob("scripts/*.py") if p.name not in ("_ff.py", "chapters.py")]
@@ -97,7 +98,7 @@ def main():
         run([sys.executable, SKILLS / "yt-calendar/scripts/calendar_plan.py", "list", "cal.json"], tmp)
         assert len(json.loads((tmp / "cal.json").read_text())) == 3
 
-    print("ALL 21-SKILL SUITE TESTS PASSED")
+    print(f"ALL {len(EXPECTED_SKILLS)}-SKILL SUITE TESTS PASSED")
 
 
 if __name__ == "__main__":
