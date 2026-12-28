@@ -32,6 +32,7 @@ Most YouTube skill packs stop at writing prompts or checklists. **YouTube Autopi
 
 ### 1. Strategy, Research & Packaging
 | Skill | What it does |
+
 |---|---|
 | 🔍 **`yt-research`** | Mines real YouTube Autocomplete long-tail keywords (no API key) & scores topic ideas |
 | 🪝 **`yt-hooks`** | Scores first 3s/15s hooks for filler intros, curiosity gaps & pacing |
