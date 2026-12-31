@@ -2,6 +2,24 @@
 
 All notable changes to **YouTube Autopilot** are documented in this file.
 
+## [v0.5.0] - 2026-12-30
+### Added
+- **6 New Original Skills (24 → 30 total):**
+  - `yt-mcp` (`mcp_server.py`): zero-dependency stdio JSON-RPC 2.0 MCP server exposing 7 YouTube tools to Claude Desktop, Cursor, Windsurf & MCP clients.
+  - `yt-ab-lab` (`ab_lab.py`): Bayesian Beta-posterior Monte Carlo win probability + Wilson 95% CIs + z-test p-value analyzer for YouTube A/B tests.
+  - `yt-sponsor` (`sponsor.py`): CPM rate card estimator (Global/India), HTML/MD Media Kit & retention-safe 30s ad-read template.
+  - `yt-competitor` (`competitor.py`): outlier breakout multiplier (>2× median), winning keyword & duration gap analyzer.
+  - `yt-series` (`series.py`): binge-loop playlist architect generating `series_graph.json`, Mermaid flowchart & end-screen handoffs.
+  - `yt-audio-master` (`audio_master.py`): one-command FFmpeg broadcast voice mastering (`shorts_punch`, `podcast_warm`, `hindi_clear`, `asmr_clean`, `broadcast_doc`) with before/after LUFS JSON.
+- **18 Extraordinary Local Visual, Audio & Growth Engines:**
+  - `kinetic_text.py` (animated ease-out quote/hook MP4s), `audiogram.py` (9:16 / 1:1 / 16:9 waveform videos), `broll_mapper.py`, `jumpcut_zoom.py`, `intro_outro.py`, `color_grade.py` (6 LUT-free presets + before/after PNG), `thumbnail_strip.py` (sharpness/exposure ranker), `thumb_preview_feed.py` (YouTube Home Feed dark/light simulator).
+  - `translate_srt.py` (time-shift, CPS audit, SRT↔VTT/TXT, alignment diff), **`bilingual_ass.py` (dual-language stacked subtitles for English + Hindi/Kannada/Spanish!)**, `highlight_terms.py`.
+  - `trend_matrix.py` (2×2 Effort-vs-Demand PNG+JSON), `hook_rewrite.py` (10 viral hook formulas auto-scored), `title_scorer.py`, `tag_dedup.py` (500-char YouTube Studio packer), `revenue_est.py` (12-month RPM + sponsor forecaster), `font_doctor.py` (Indic & RTL font checker), `brand_kit_export.py` (HTML kit + WCAG contrast swatches).
+- **Presets, DX, Packaging & Web Studio v3:**
+  - 8 curated niche presets (`presets/presets.json`), `preset_apply.py`, SHA-256 `export_bundle.py`, safe dry-run `clean_cache.py`, `metrics_report.py`, runnable `examples/`, `pyproject.toml`, `Makefile`, and Web Studio v3 (`/api/presets`, `/api/metrics`, `/api/mcp-info`).
+- **Flagship Docs & Community:** `docs/MCP_SETUP.md`, `docs/COMPARISON.md`, `docs/ARCHITECTURE.md`, `docs/LAUNCH_KIT.md`, `docs/ROADMAP.md`, `CODE_OF_CONDUCT.md`.
+- **Verification Suites:** `tests/test_v05_skills.py`, `tests/test_v05_engines.py`, `tests/test_v05_growth_dx.py`, and updated 30-skill `test_skills_suite.py`.
+
 ## [v0.4.0] - 2026-12-19
 ### Added
 - **3 New Original Skills (21 → 24 total):**
