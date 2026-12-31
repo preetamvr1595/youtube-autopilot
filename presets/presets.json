@@ -1,0 +1,42 @@
+{
+  "tech_shorts": {
+    "description": "Fast punchy English tech & AI Shorts with pill captions and lo-fi groove",
+    "format": "shorts", "lang": "en", "caption_style": "pill", "accent": "FFE600",
+    "music_mood": "lofi", "master_preset": "shorts_punch", "color_grade": "clean_tech", "ambient": false
+  },
+  "indian_story_hi": {
+    "description": "Hindi storytelling Shorts with warm Sa-Pa-Sa tanpura-inspired drone",
+    "format": "shorts", "lang": "hi", "caption_style": "pill", "accent": "FFB703",
+    "music_mood": "indian_drone", "master_preset": "hindi_clear", "color_grade": "warm_gold", "ambient": false
+  },
+  "kannada_explainer": {
+    "description": "Kannada educational explainer Shorts with warm Indian drone & clear voice EQ",
+    "format": "shorts", "lang": "kn", "caption_style": "pill", "accent": "2EE59D",
+    "music_mood": "indian_drone", "master_preset": "hindi_clear", "color_grade": "vivid_pop", "ambient": false
+  },
+  "finance_clean": {
+    "description": "Crisp high-trust personal finance Shorts & explainers",
+    "format": "shorts", "lang": "en", "caption_style": "pop", "accent": "2EE59D",
+    "music_mood": "corporate", "master_preset": "broadcast_doc", "color_grade": "clean_tech", "ambient": false
+  },
+  "study_tips": {
+    "description": "Calm student productivity & study-tip Shorts with lo-fi chords",
+    "format": "shorts", "lang": "en", "caption_style": "pill", "accent": "58A6FF",
+    "music_mood": "lofi", "master_preset": "podcast_warm", "color_grade": "warm_gold", "ambient": false
+  },
+  "podcast_2host": {
+    "description": "NotebookLM-style 2-host podcast explainer with warm mastering",
+    "format": "long", "lang": "en", "caption_style": "classic", "accent": "FFE600",
+    "music_mood": "ambient", "master_preset": "podcast_warm", "color_grade": "moody_dark", "ambient": false
+  },
+  "gaming_hype": {
+    "description": "High-energy Shorts with upbeat bass pulse and vivid pop grade",
+    "format": "shorts", "lang": "en", "caption_style": "pop", "accent": "FF2E4C",
+    "music_mood": "energetic", "master_preset": "shorts_punch", "color_grade": "vivid_pop", "ambient": false
+  },
+  "doc_cinematic": {
+    "description": "Long-form documentary video with teal/orange grade & cinematic pad",
+    "format": "long", "lang": "en", "caption_style": "classic", "accent": "FF9F1C",
+    "music_mood": "cinematic", "master_preset": "broadcast_doc", "color_grade": "teal_orange", "ambient": false
+  }
+}
