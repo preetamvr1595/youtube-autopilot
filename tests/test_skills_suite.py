@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify all 24 skills: SKILL.md presence, --help CLI checks, and offline functional tests."""
+"""Verify all 30 skills: SKILL.md presence, --help CLI checks, and offline functional tests."""
 import csv
 import json
 import py_compile
@@ -13,11 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 
 EXPECTED_SKILLS = [
-    "youtube-autopilot", "yt-analytics", "yt-brand", "yt-calendar", "yt-captions",
-    "yt-community", "yt-compliance", "yt-edit", "yt-edl", "yt-hooks", "yt-localize",
-    "yt-music-sfx", "yt-packaging", "yt-qa", "yt-repurpose", "yt-research",
-    "yt-retention", "yt-script", "yt-seo", "yt-shorts-clipper", "yt-stock-media",
-    "yt-thumbnail", "yt-upload", "yt-voiceover",
+    "youtube-autopilot", "yt-ab-lab", "yt-analytics", "yt-audio-master", "yt-brand",
+    "yt-calendar", "yt-captions", "yt-community", "yt-competitor", "yt-compliance",
+    "yt-edit", "yt-edl", "yt-hooks", "yt-localize", "yt-mcp", "yt-music-sfx",
+    "yt-packaging", "yt-qa", "yt-repurpose", "yt-research", "yt-retention",
+    "yt-script", "yt-seo", "yt-series", "yt-shorts-clipper", "yt-sponsor",
+    "yt-stock-media", "yt-thumbnail", "yt-upload", "yt-voiceover",
 ]
 
 
