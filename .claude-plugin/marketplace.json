@@ -5,7 +5,7 @@
     {
       "name": "youtube-autopilot",
       "source": "./",
-      "description": "24-skill end-to-end YouTube production & growth pipeline for Claude: interactive Web Studio v2, CC0 mood music composer (lofi/cinematic/indian_drone), offline SFX, compliance scanner, retention pacing chart, storyboard, 2-host dialogue TTS, viral motion overlays, saliency reframing, batch CSV channel factory, community polls, Whisper captions, 2x2 A/B thumbnails, QA, localization & upload."
+      "description": "30-skill end-to-end YouTube production, MCP server & growth studio for Claude: stdio MCP server, interactive Web Studio v3, CC0 mood music composer (lofi/cinematic/indian_drone), broadcast audio mastering, dual-language captions, kinetic typography, audiograms, Bayesian A/B lab, competitor outlier finder, sponsor media kit, series architect, compliance scanner & batch CSV factory."
     }
   ]
 }
