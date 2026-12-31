@@ -58,6 +58,11 @@ def scan_projects(root_dir):
     return found
 
 
+def load_presets_map():
+    pf = Path(__file__).resolve().parents[3] / "presets" / "presets.json"
+    return json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else {}
+
+
 def build_ready_zip_bytes(proj_path):
     ready = Path(proj_path) / "ready_to_upload"
     buf = io.BytesIO()
@@ -76,6 +81,8 @@ def create_project_from_payload(root_dir, payload):
     lang = re.sub(r"[^a-zA-Z-]", "", str(payload.get("lang") or "en"))[:8] or "en"
     style = payload.get("caption_style") if payload.get("caption_style") in ("pill", "pop", "karaoke", "classic") else "pill"
     mood = payload.get("music_mood") if payload.get("music_mood") in ("lofi", "cinematic", "corporate", "energetic", "ambient", "indian_drone", "") else "lofi"
+    preset_name = str(payload.get("preset") or "").strip()
+    presets = load_presets_map()
     script = str(payload.get("script") or "Paste your narration script here.").strip()
 
     dest = (Path(root_dir).resolve() / slug).resolve()
@@ -95,6 +102,11 @@ def create_project_from_payload(root_dir, payload):
         "music_mood": mood or None,
         "stages_done": [],
     }
+    if preset_name in presets:
+        for k, v in presets[preset_name].items():
+            if k != "description":
+                cfg[k] = v
+        cfg["preset"] = preset_name
     (dest / "project.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
     return {"ok": True, "slug": slug, "path": str(dest)}
 
@@ -160,7 +172,7 @@ def render_dashboard_html(root_dir):
 
     body = "\n".join(cards) if cards else '<div class="card"><p>No projects with <code>project.json</code> found yet. Create one using the form above!</p></div>'
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>YouTube Autopilot Studio v2</title>
+<html lang="en"><head><meta charset="utf-8"><title>YouTube Autopilot Studio v3</title>
 <style>
   body{{margin:0;background:#0b0d12;color:#f3f5f9;font-family:-apple-system,Segoe UI,sans-serif;padding:24px}}
   .wrap{{max-width:1200px;margin:0 auto}}
@@ -182,13 +194,14 @@ def render_dashboard_html(root_dir):
   .form-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}}
   input,select,textarea{{width:100%;box-sizing:border-box;background:#0b0d12;color:#f3f5f9;border:1px solid #283147;border-radius:8px;padding:8px;font-family:inherit}}
 </style></head><body><div class="wrap">
-<h1>YouTube Autopilot Studio v2</h1>
-<p class="sub">Workspace: {html.escape(str(Path(root_dir).resolve()))} • API: <code>/api/projects</code></p>
+<h1>YouTube Autopilot Studio v3</h1>
+<p class="sub">Workspace: {html.escape(str(Path(root_dir).resolve()))} • APIs: <code>/api/projects</code> · <code>/api/presets</code> · <code>/api/metrics</code> · <code>/api/mcp-info</code></p>
 <section class="card">
   <h3>+ Create New Video Project</h3>
   <form id="newForm">
     <div class="form-grid">
       <input name="title" placeholder="Video title (e.g. 3 AI Habits)" required />
+      <select name="preset"><option value="">Custom preset...</option>{''.join(f'<option value="{html.escape(k)}">{html.escape(k)}</option>' for k in load_presets_map())}</select>
       <select name="format"><option value="shorts">Shorts (9:16)</option><option value="long">Long (16:9)</option></select>
       <input name="lang" value="en" placeholder="Language (en, hi, kn, mr...)" />
       <select name="caption_style"><option value="pill">pill</option><option value="pop">pop</option><option value="karaoke">karaoke</option><option value="classic">classic</option></select>
@@ -225,6 +238,19 @@ def serve(root_dir=".", port=8765, open_browser=True):
                 self.end_headers()
                 self.wfile.write(data)
                 return
+            if self.path == "/api/presets":
+                raw = json.dumps(load_presets_map(), ensure_ascii=False, indent=2).encode("utf-8")
+                self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(raw))); self.end_headers(); self.wfile.write(raw); return
+            if self.path == "/api/metrics":
+                import metrics_report
+                raw = json.dumps(metrics_report.collect_metrics(root), ensure_ascii=False, indent=2).encode("utf-8")
+                self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(raw))); self.end_headers(); self.wfile.write(raw); return
+            if self.path == "/api/mcp-info":
+                raw = json.dumps({"command": "python skills/yt-mcp/scripts/mcp_server.py", "protocol": "2024-11-05"}, indent=2).encode("utf-8")
+                self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(raw))); self.end_headers(); self.wfile.write(raw); return
             if self.path == "/api/projects":
                 items = [
                     {k: v for k, v in p.items() if k != "path"}
