@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-autopilot"
+version = "0.5.0"
+description = "30-skill open-source YouTube production, MCP server & growth studio for Claude Code, Cowork, and Python/FFmpeg."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Preetham V R" }]
+keywords = ["youtube", "claude", "claude-code", "mcp", "ffmpeg", "whisper", "shorts", "tts", "hindi", "kannada", "automation"]
+dependencies = ["pillow>=10.0.0"]
+
+[project.optional-dependencies]
+full = ["faster-whisper>=1.0.0", "edge-tts>=6.1.0"]
+offline-voice = ["kokoro-onnx>=0.4.0"]
+upload = ["google-api-python-client>=2.100.0", "google-auth-oauthlib>=1.2.0"]
+
+[project.urls]
+Homepage = "https://preetamvr1595.github.io/youtube-autopilot/"
+Repository = "https://github.com/preetamvr1595/youtube-autopilot"
