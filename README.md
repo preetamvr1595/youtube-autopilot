@@ -3,7 +3,7 @@
 
 # 🎬 YouTube Autopilot
 
-**24-Skill End-to-End YouTube Production & Growth Plugin for Claude Code and Cowork.**
+**30-Skill End-to-End YouTube Production, MCP Server & Growth Studio for Claude Code, Desktop & Cowork.**
 
 **Research → Hooks → Script → AI Voice → Whisper Captions → FFmpeg Edit → Thumbnails → QA → Upload → Analytics.**
 
@@ -11,12 +11,13 @@ Free by default · Runs locally on Windows, macOS & Linux · Shorts + long video
 
 [![CI](https://github.com/preetamvr1595/youtube-autopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/preetamvr1595/youtube-autopilot/actions)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/preetamvr1595/youtube-autopilot/blob/main/notebooks/youtube_autopilot_colab.ipynb)
-![Version](https://img.shields.io/badge/version-v0.4.0-red)
-![Skills](https://img.shields.io/badge/skills-24-blue)
+![Version](https://img.shields.io/badge/version-v0.5.0-red)
+![Skills](https://img.shields.io/badge/skills-30-blue)
+![MCP](https://img.shields.io/badge/MCP-stdio%20server-purple)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
-🌐 **[Project Website](https://preetamvr1595.github.io/youtube-autopilot/)** • 🧪 **[1-Line Recipes](docs/RECIPES.md)** • 📖 **[24-Skill CLI Reference](docs/SKILLS_REFERENCE.md)** • 📝 **[Changelog](CHANGELOG.md)** • 📈 **[Growth Playbook](docs/GROWTH.md)**
+🌐 **[Project Website](https://preetamvr1595.github.io/youtube-autopilot/)** • 🔌 **[MCP Setup](docs/MCP_SETUP.md)** • ⚖️ **[Comparison](docs/COMPARISON.md)** • 🏗️ **[Architecture](docs/ARCHITECTURE.md)** • 🧪 **[Recipes](docs/RECIPES.md)** • 📖 **[30-Skill Reference](docs/SKILLS_REFERENCE.md)** • 📝 **[Changelog](CHANGELOG.md)**
 
 [🌐 हिंदी में पढ़ें (Hindi README)](README.hi.md) · [🌐 मराठीत वाचा (Marathi README)](README.mr.md)
 
