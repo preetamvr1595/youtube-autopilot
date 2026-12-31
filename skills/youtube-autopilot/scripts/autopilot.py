@@ -65,6 +65,8 @@ def new(a):
             if brand.get(k) is not None:
                 cfg[k] = brand[k]
     (p / "project.json").write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+    if getattr(a, "preset", None):
+        sh(PY, _skill_dir("youtube-autopilot") / "scripts/preset_apply.py", p, "--preset", a.preset)
     print(f"Created {p}/  → write script.txt, drop images/clips into assets/, then: autopilot.py build {p}")
 
 
@@ -211,7 +213,8 @@ def main():
     sub.add_parser("doctor").set_defaults(fn=doctor)
     n = sub.add_parser("new"); n.add_argument("name"); n.add_argument("--format", choices=["shorts", "long"], default="shorts")
     n.add_argument("--lang", default="en"); n.add_argument("--style", choices=["pop", "pill", "karaoke", "classic"])
-    n.add_argument("--mood", choices=["lofi", "cinematic", "corporate", "energetic", "ambient", "indian_drone"]); n.set_defaults(fn=new)
+    n.add_argument("--mood", choices=["lofi", "cinematic", "corporate", "energetic", "ambient", "indian_drone"])
+    n.add_argument("--preset", help="apply niche preset from presets/presets.json"); n.set_defaults(fn=new)
     b = sub.add_parser("build"); b.add_argument("project"); b.add_argument("--from", dest="from_stage", choices=STAGES)
     b.add_argument("--resume", action="store_true", help="skip stages already completed in project.json")
     b.add_argument("--sfx", action="store_true", help="overlay offline synthesized transition SFX cues")
@@ -229,6 +232,26 @@ def main():
     bt.add_argument("manifest"); bt.add_argument("--out-root", default="batch_projects")
     bt.add_argument("--dry-run", action="store_true"); bt.add_argument("--sfx", action="store_true")
     bt.set_defaults(fn=lambda args: sh(PY, _skill_dir("youtube-autopilot") / "scripts/batch.py", args.manifest, "--out-root", args.out_root, *(["--dry-run"] if args.dry_run else []), *(["--sfx"] if args.sfx else [])))
+    pr = sub.add_parser("preset", help="list or apply niche presets from presets/presets.json")
+    pr.add_argument("project", nargs="?"); pr.add_argument("--name"); pr.add_argument("--list", action="store_true")
+    pr.set_defaults(fn=lambda args: sh(PY, _skill_dir("youtube-autopilot") / "scripts/preset_apply.py", *(["--list"] if args.list else [args.project, "--preset", args.name])))
+    mt = sub.add_parser("metrics", help="print workspace metrics across all projects")
+    mt.add_argument("--root", default="."); mt.add_argument("--out")
+    mt.set_defaults(fn=lambda args: sh(PY, _skill_dir("youtube-autopilot") / "scripts/metrics_report.py", "--root", args.root, *(["--out", args.out] if args.out else [])))
+    ex = sub.add_parser("export", help="export SHA-256 verified upload ZIP bundle")
+    ex.add_argument("project"); ex.add_argument("--out")
+    ex.set_defaults(fn=lambda args: sh(PY, _skill_dir("youtube-autopilot") / "scripts/export_bundle.py", args.project, *(["--out", args.out] if args.out else [])))
+    cl = sub.add_parser("clean", help="safely prune intermediate render caches")
+    cl.add_argument("project"); cl.add_argument("--apply", action="store_true")
+    cl.set_defaults(fn=lambda args: sh(PY, _skill_dir("youtube-autopilot") / "scripts/clean_cache.py", args.project, *(["--apply"] if args.apply else [])))
+    ms = sub.add_parser("master", help="master voice/podcast audio to broadcast LUFS")
+    ms.add_argument("inp"); ms.add_argument("out"); ms.add_argument("--preset", default="shorts_punch")
+    ms.set_defaults(fn=lambda args: sh(PY, _skill_dir("yt-audio-master") / "scripts/audio_master.py", args.inp, args.out, "--preset", args.preset))
+    mc = sub.add_parser("mcp", help="run local stdio JSON-RPC MCP server")
+    mc.add_argument("--list", action="store_true")
+    mc.set_defaults(fn=lambda args: sh(PY, _skill_dir("yt-mcp") / "scripts/mcp_server.py", *(["--list"] if args.list else [])))
+    ft = sub.add_parser("fonts", help="check Indic & RTL script font readiness")
+    ft.set_defaults(fn=lambda args: sh(PY, _skill_dir("yt-localize") / "scripts/font_doctor.py"))
     a = ap.parse_args(); a.fn(a)
 
 
