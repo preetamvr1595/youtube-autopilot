@@ -15,7 +15,7 @@ Run `autopilot.py doctor` inside this skill's `scripts/` folder (in a cloned rep
 2. **Starting point**: only an idea / a finished script / their own footage?
 3. **Language + voice**: default English with the free voice; offer Hindi, Kannada, Marathi, Tamil, Telugu, Bengali, Spanish, etc. (see `yt-voiceover`).
 
-## Pipeline - 24 skills across the full creator lifecycle
+## Pipeline - 30 skills across the full creator lifecycle
 | Phase | Skill | Output |
 |---|---|---|
 | Strategy & Planning | `yt-research` | `research.json` (YouTube Autocomplete keywords + scored angles) |
@@ -41,7 +41,13 @@ Run `autopilot.py doctor` inside this skill's `scripts/` folder (in a cloned rep
 | QA & Distribution | `yt-repurpose` | `posts.md`, `safezone_preview.png`, optional `square_1080x1080.mp4` |
 | QA & Distribution | `yt-upload` | YouTube Data API upload, `--dry-run`, `--extra-captions` & scheduling |
 | Post-Publish Growth | `yt-retention` | `retention_report.json` + visual `pacing_chart.png` X-ray |
-| Post-Publish Growth | `yt-analytics` | `analytics_summary.json` (CTR & winner analysis) |
+| Post-Publish Growth | `yt-analytics` | `analytics_summary.json` + `revenue_est.py` 12-month forecast |
+| Post-Publish Growth | `yt-ab-lab` | Bayesian A/B/C/D winner probability & Wilson 95% CIs |
+| Post-Publish Growth | `yt-competitor` | Outlier breakout videos (>2× median) & winning title keywords |
+| Post-Publish Growth | `yt-series` | Binge-loop playlist flowchart & end-screen bridge scripts |
+| Monetization & Tools | `yt-sponsor` | Sponsor rate card, HTML/MD media kit & 30s ad-read template |
+| Monetization & Tools | `yt-audio-master` | Broadcast FFmpeg mastering (`-16 LUFS`, EQ, denoise, limiter) |
+| Monetization & Tools | `yt-mcp` | Zero-dependency stdio JSON-RPC MCP server (`mcp_server.py`) |
 
 ## Fast paths
 - **Faceless video from a script**: `python skills/youtube-autopilot/scripts/autopilot.py new NAME --format shorts`, write `script.txt`, optionally drop images/clips in `assets/` (if empty, clean beat slides are auto-generated), then `python skills/youtube-autopilot/scripts/autopilot.py build NAME`.
