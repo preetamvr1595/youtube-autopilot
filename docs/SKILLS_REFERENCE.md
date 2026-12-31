@@ -1,8 +1,47 @@
-# YouTube Autopilot — 24-Skill CLI & Plugin Reference
+# YouTube Autopilot — 30-Skill CLI & MCP Reference
 
-YouTube Autopilot ships **24 modular skills** (`SKILL.md` guides + executable Python/FFmpeg scripts) that work inside Claude Code, Claude Cowork, Google Colab, or directly from your terminal.
+YouTube Autopilot ships **30 modular skills** (`SKILL.md` guides + executable Python/FFmpeg scripts) plus a **built-in stdio MCP server** (`yt-mcp`) that work inside Claude Code, Claude Desktop, Cowork, Cursor, Google Colab, or directly from your terminal.
 
-> Interactive project page: [https://preetamvr1595.github.io/youtube-autopilot/](https://preetamvr1595.github.io/youtube-autopilot/) • Recipes: [RECIPES.md](RECIPES.md)
+> Interactive project page: [https://preetamvr1595.github.io/youtube-autopilot/](https://preetamvr1595.github.io/youtube-autopilot/) • MCP: [MCP_SETUP.md](MCP_SETUP.md) • Recipes: [RECIPES.md](RECIPES.md) • Architecture: [ARCHITECTURE.md](ARCHITECTURE.md)
+
+---
+
+## New in v0.5.0 (Skills #25–#30 + Studio Engines)
+
+| # | Skill | Primary CLI Command |
+|---|---|---|
+| 25 | `yt-mcp` | `python skills/yt-mcp/scripts/mcp_server.py [--list]` |
+| 26 | `yt-ab-lab` | `python skills/yt-ab-lab/scripts/ab_lab.py examples/sample_ab_test.json --out ab.json` |
+| 27 | `yt-sponsor` | `python skills/yt-sponsor/scripts/sponsor.py --channel "Tech" --avg-views 25000 --geo india` |
+| 28 | `yt-competitor` | `python skills/yt-competitor/scripts/competitor.py niche.csv --out report.json` |
+| 29 | `yt-series` | `python skills/yt-series/scripts/series.py --title "AI Shorts" --episodes "Hooks,Voice,Captions"` |
+| 30 | `yt-audio-master` | `python skills/yt-audio-master/scripts/audio_master.py raw.wav out.mp3 --preset shorts_punch` |
+
+### Extra v0.5.0 Power Engines
+```bash
+python skills/yt-edit/scripts/kinetic_text.py "Stop wasting hours" hook.mp4 --format shorts
+python skills/yt-edit/scripts/audiogram.py voice.mp3 ag.mp4 --title "Ep 1" --format square
+python skills/yt-edit/scripts/broll_mapper.py script.txt assets/ --duration 30 --out shots.json
+python skills/yt-edit/scripts/jumpcut_zoom.py in.mp4 out.mp4 --interval 4.0 --zoom 1.12
+python skills/yt-edit/scripts/intro_outro.py intro --channel "TECH" --out intro.mp4
+python skills/yt-edit/scripts/color_grade.py in.mp4 out.mp4 --preset teal_orange --compare cmp.png
+python skills/yt-edit/scripts/thumbnail_strip.py video.mp4 --out-dir best_frames/ --top 5
+python skills/yt-thumbnail/scripts/thumb_preview_feed.py thumb_1_bold.jpg --title "3 AI Habits"
+python skills/yt-captions/scripts/translate_srt.py audit captions.srt --max-cps 20
+python skills/yt-captions/scripts/bilingual_ass.py en.srt hi.srt dual.ass --format shorts
+python skills/yt-captions/scripts/highlight_terms.py --script script.txt --top 10
+python skills/yt-research/scripts/trend_matrix.py topics.json --out-dir matrix/
+python skills/yt-hooks/scripts/hook_rewrite.py "AI editing tips" --out hooks_10.json
+python skills/yt-packaging/scripts/title_scorer.py "3 Free AI Habits That Save 10 Hours"
+python skills/yt-seo/scripts/tag_dedup.py "python, Python, ffmpeg, whisper"
+python skills/yt-analytics/scripts/revenue_est.py --monthly-views 50000 --niche tech --geo india
+python skills/yt-localize/scripts/font_doctor.py
+python skills/yt-brand/scripts/brand_kit_export.py brand.json --out-dir brand_kit/
+python scripts/autopilot.py preset --list
+python scripts/autopilot.py metrics --root .
+python scripts/autopilot.py export my-short
+python scripts/autopilot.py clean my-short
+```
 
 ---
 
