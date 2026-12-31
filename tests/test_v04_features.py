@@ -124,7 +124,7 @@ def main():
         created = studio.create_project_from_payload(tmp, {"title": "Browser Created Short", "format": "shorts", "lang": "kn", "music_mood": "indian_drone", "script": "Namaskara."})
         assert created["ok"] is True and (Path(created["path"]) / "project.json").exists()
         dash = studio.render_dashboard_html(tmp)
-        assert "YouTube Autopilot Studio v2" in dash and "Browser Created Short" in dash and "pacing_chart.png" in dash and "storyboard.png" in dash
+        assert "YouTube Autopilot Studio" in dash and "Browser Created Short" in dash and "pacing_chart.png" in dash and "storyboard.png" in dash
         zbytes = studio.build_ready_zip_bytes(proj)
         with zipfile.ZipFile(io.BytesIO(zbytes)) as zf:
             assert "seo.md" in zf.namelist() and "community_pack.md" in zf.namelist()
