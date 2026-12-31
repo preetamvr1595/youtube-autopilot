@@ -19,6 +19,9 @@ jobs:
       - run: python tests/test_skills_suite.py
       - run: python tests/test_v03_features.py
       - run: python tests/test_v04_features.py
+      - run: python tests/test_v05_skills.py
+      - run: python tests/test_v05_engines.py
+      - run: python tests/test_v05_growth_dx.py
       - run: python scripts/package.py
       - uses: softprops/action-gh-release@v2
         with:
